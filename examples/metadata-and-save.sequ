@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://ns.adobe.com/acrobat/workflow/2012" title="Agent Workspace Action Smoke" description="Sets a test title on a staged sample." majorVersion="1" minorVersion="0">
+ <Group label="Test metadata write">
+  <Command name="GeneralInfo" pauseBefore="false" promptUser="false">
+   <Items>
+    <Item name="Title" type="text" value="Agent action smoke result"/>
+    <Items name="LeaveAsIs"><Item name="Title" type="boolean" value="false"/><Item name="Author" type="boolean" value="true"/><Item name="Subject" type="boolean" value="true"/><Item name="Keywords" type="boolean" value="true"/></Items>
+   </Items>
+  </Command>
+  <Command name="WorkflowPlaybackSaveFiles" pauseBefore="false" promptUser="false">
+   <Items><Item name="DocSaveDestType" type="string" value="WorkflowPlaybackSaveAs"/></Items>
+  </Command>
+ </Group>
+</Workflow>
