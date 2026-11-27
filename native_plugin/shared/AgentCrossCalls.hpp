@@ -1,7 +1,10 @@
 #pragma once
 
-// Included after the Adobe SDK's client or server macro header. This channel
-// exchanges readiness, terminal status and opaque UUIDs with the plugin.
+#include "SandboxPISDKClientMacros.h"
+#include "SandboxPISDKServerMacros.h"
+#include <string>
+
+// This channel exchanges readiness, terminal status and opaque UUIDs with the plugin.
 DECLARE_CROSS_CALL_START
     CROSS_CALL_ID(AgentExchangeWork)
 DECLARE_CROSS_CALL_END

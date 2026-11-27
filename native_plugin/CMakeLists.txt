@@ -77,18 +77,23 @@ set(sandbox_includes
     "${ADOBE_BROKER_SUPPORT}/API/Public"
     "${sandbox}" "${sandbox}/client" "${sandbox}/server" "${ipc_source}")
 set_source_files_properties("${pi_main}" PROPERTIES
-    COMPILE_DEFINITIONS "PlugInMain=AcrobatSdkPlugInMain;PIHandshake=AcrobatSdkHandshake")
+    COMPILE_DEFINITIONS "PlugInMain=AcrobatSdkPlugInMain")
+set_source_files_properties(plugin/AgentSandboxClient.cpp PROPERTIES
+    COMPILE_OPTIONS "/Zc:wchar_t-")
 
 add_library(AcrobatAgentBridge MODULE
     plugin/AcrobatAgentBridge.cpp plugin/AgentSandboxClient.cpp plugin/AcrobatAgentBridge.def "${pi_main}")
 set_target_properties(AcrobatAgentBridge PROPERTIES PREFIX "" SUFFIX ".api")
 target_include_directories(AcrobatAgentBridge PRIVATE ${sdk_include_dirs} ${sandbox_includes})
-target_compile_definitions(AcrobatAgentBridge PRIVATE WIN_PLATFORM=1 _CRT_SECURE_NO_WARNINGS)
+target_compile_definitions(AcrobatAgentBridge PRIVATE WIN_ENV=1 WIN_PLATFORM=1 ACROBAT_SANDBOX=1 ACRO_SDK_LEVEL=0x000A0000 _CRT_SECURE_NO_WARNINGS)
+target_compile_options(AcrobatAgentBridge PRIVATE $<$<COMPILE_LANGUAGE:CXX>:/permissive> /wd4819)
 target_link_libraries(AcrobatAgentBridge PRIVATE agent_pipe "${sandbox_client_lib}" "${ipc_library}"
     shell32 ole32 user32 shlwapi)
 
 add_executable(AcrobatAgentSandboxBroker WIN32 broker/AgentSandboxBroker.cpp "${sandbox_server}")
 target_include_directories(AcrobatAgentSandboxBroker PRIVATE ${sdk_include_dirs} ${sandbox_includes})
+target_compile_definitions(AcrobatAgentSandboxBroker PRIVATE WIN_ENV=1 WIN_PLATFORM=1 ACROBAT_SANDBOX=1 _CRT_SECURE_NO_WARNINGS)
+target_compile_options(AcrobatAgentSandboxBroker PRIVATE $<$<COMPILE_LANGUAGE:CXX>:/permissive>)
 target_link_libraries(AcrobatAgentSandboxBroker PRIVATE agent_pipe "${sandbox_server_lib}" "${ipc_library}"
     user32 shlwapi)
 if(TARGET acrobat_sdk_ipc)

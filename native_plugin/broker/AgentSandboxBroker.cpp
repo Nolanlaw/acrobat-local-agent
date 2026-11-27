@@ -8,7 +8,7 @@
 // Adobe's SandboxPIServerMain.cpp supplies the only process entry point.
 // The privileged process holds the pipe and the queue. It receives no
 // filesystem path, executable, script, profile, or document bytes.
-DEFINE_SERVER_CROSS_CALL_START(AgentExchangeWork, 4, 1)
+DEFINE_CROSS_CALL_SERVER_START(AgentExchangeWork, 4, 1)
     void Proc(const UINT& capabilities, const UINT& flags, const std::string& completed,
               const UINT& outcome, std::string& next) override {
         next.clear();

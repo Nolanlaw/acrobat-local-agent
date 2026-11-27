@@ -1,6 +1,6 @@
 #include "PIHeaders.h"
 #include "PIMain.h"
-#include "SandboxHFT.h"
+#include "SandboxCalls.h"
 
 #include "PipeEndpoint.hpp"
 
@@ -10,9 +10,13 @@
 #include <filesystem>
 #include <memory>
 
-// SDK PIMain.c is compiled unmodified with two private symbol aliases.
+// SDK PIMain.c is compiled unmodified with one private PlugInMain alias.
 extern "C" ASBool CALLBACK AcrobatSdkPlugInMain(ASInt32, ASInt32*, PISetupSDKProcType*, void*);
-extern "C" ACCB1 ASBool ACCB2 AcrobatSdkHandshake(ASUns32, void*);
+extern "C" ASAtom GetExtensionName();
+extern "C" ACCB1 ASBool ACCB2 PluginExportHFTs();
+extern "C" ACCB1 ASBool ACCB2 PluginImportReplaceAndRegister();
+extern "C" ACCB1 ASBool ACCB2 PluginInit();
+extern "C" ACCB1 ASBool ACCB2 PluginUnload();
 bool open_adobe_broker();
 bool exchange_adobe_broker(std::uint32_t, std::uint32_t, const std::string&, agent::Status, std::string&);
 
@@ -43,7 +47,7 @@ bool acrobat_only() {
 static ACCB1 ASBool ACCB2 find_converter(AVConversionFromPDFHandler handler, AVConversionEnumProcData data) {
     if (handler && handler->canDoSync &&
         std::strncmp(handler->uniqueID, agent::accessible_text_id, sizeof(handler->uniqueID)) == 0) {
-        *static_cast<AVConversionFromPDFHandler*>(data) = handler;
+        *reinterpret_cast<AVConversionFromPDFHandler*>(data) = handler;
         return false;
     }
     return true;
@@ -128,7 +132,7 @@ static ACCB1 void ACCB2 poll_jobs(void*) {
         if (!reader) {
             auto callback = ASCallbackCreateProto(AVConversionFromPDFEnumProc, &find_converter);
             DURING
-                AVConversionEnumFromPDFConverters(callback, &handler);
+                AVConversionEnumFromPDFConverters(callback, reinterpret_cast<AVConversionEnumProcData>(&handler));
             HANDLER
                 handler = nullptr;
             END_HANDLER
@@ -161,10 +165,20 @@ static ACCB1 void ACCB2 poll_jobs(void*) {
     }
 }
 
-static ACCB1 ASBool ACCB2 PIHandshake(ASUns32 version, void* data) {
+extern "C" ACCB1 ASBool ACCB2 PIHandshake(ASUns32 version, void* data) {
     // This callback runs after SDK setup initialized the Acrobat HFTs.
     // Refuse Reader even in a unified Acrobat installation.
-    return acrobat_only() && AcrobatSdkHandshake(version, data);
+    if (version != HANDSHAKE_V0200 || !data || !acrobat_only()) {
+        return false;
+    }
+    auto* hs = static_cast<PIHandshakeData_V0200*>(data);
+    hs->extensionName = GetExtensionName();
+    hs->exportHFTsCallback = reinterpret_cast<void*>(ASCallbackCreateProto(PIExportHFTsProcType, &PluginExportHFTs));
+    hs->importReplaceAndRegisterCallback = reinterpret_cast<void*>(
+        ASCallbackCreateProto(PIImportReplaceAndRegisterProcType, &PluginImportReplaceAndRegister));
+    hs->initCallback = reinterpret_cast<void*>(ASCallbackCreateProto(PIInitProcType, &PluginInit));
+    hs->unloadCallback = reinterpret_cast<void*>(ASCallbackCreateProto(PIUnloadProcType, &PluginUnload));
+    return true;
 }
 
 static ACCB1 ASBool ACCB2 setup_with_reader_gate(ASUns32 version, void* data) {
