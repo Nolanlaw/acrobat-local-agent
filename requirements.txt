@@ -2,7 +2,11 @@ mcp==2.3.0
 numpy==2.2.6
 # The Windows wheel ships opencv_videoio_ffmpeg500_64.dll (FFmpeg, LGPL-2.1).
 opencv-python==5.0.0.93
+pikepdf==10.18.3
+Pillow==13.0.0
 pydantic==2.14.3
+pyhanko==0.38.2
+pyhanko-certvalidator==0.33.0
 pypdf==6.21.4
 pypdfium2==5.15.2
 pywin32==312

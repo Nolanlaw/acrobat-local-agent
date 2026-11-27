@@ -25,10 +25,10 @@ class Operation:
 
 _TRANSITIONS = {
     "accepted": {"applying"},
-    "applying": {"staged", "needs_reconcile"},
-    "staged": {"verified", "needs_reconcile"},
-    "verified": {"published", "needs_reconcile"},
-    "needs_reconcile": {"staged", "verified", "published", "cancelled"},
+    "applying": {"staged", "needs_reconcile", "failed"},
+    "staged": {"verified", "needs_reconcile", "failed"},
+    "verified": {"published", "needs_reconcile", "failed"},
+    "needs_reconcile": {"staged", "verified", "published", "cancelled", "failed"},
 }
 
 
@@ -44,8 +44,11 @@ class OperationLedger:
     evidence before resolving the operation or retrying any write.
     """
 
-    def __init__(self, path: Path):
+    def __init__(self, path: Path, *, read_only: bool = False):
         self.path = Path(path)
+        self.read_only = read_only
+        if read_only:
+            return
         with closing(self._connect()) as db, db:
             db.execute("PRAGMA journal_mode = WAL")
             db.execute("""CREATE TABLE IF NOT EXISTS operations (
@@ -55,6 +58,8 @@ class OperationLedger:
             )""")
 
     def _connect(self) -> sqlite3.Connection:
+        if self.read_only:
+            return sqlite3.connect(self.path.resolve().as_uri() + "?mode=ro", uri=True, timeout=10)
         return sqlite3.connect(self.path, timeout=10)
 
     @staticmethod
@@ -105,7 +110,7 @@ class OperationLedger:
         with closing(self._connect()) as db, db:
             db.execute("BEGIN IMMEDIATE")
             current = self._read(db, operation_key)
-            if current.state == "published":
+            if current.state in ("published", "failed"):
                 return "too_late"
             if current.state == "needs_reconcile":
                 return "needs_reconcile"

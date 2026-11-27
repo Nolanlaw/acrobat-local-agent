@@ -14,7 +14,7 @@ from tests.fixtures import blank_pdf
 class McpCompatibilityTests(unittest.TestCase):
     def test_original_18_tools_and_new_form_argument(self):
         tools = {tool.name: tool for tool in asyncio.run(acrobat_mcp.mcp.list_tools())}
-        self.assertEqual(set(tools), {
+        self.assertEqual({name for name in tools if name.startswith("acrobat_")}, {
             "acrobat_status", "acrobat_inspect_action", "acrobat_prepare_action", "acrobat_run_action",
             "acrobat_verify_action_output", "acrobat_add_bates_numbers", "acrobat_inspect_pdf",
             "acrobat_read_page_text", "acrobat_list_bookmarks", "acrobat_assemble_pdf",

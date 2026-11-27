@@ -13,9 +13,9 @@ _PDFIUM_LOCK = threading.RLock()
 
 
 @contextmanager
-def open_pdfium(path):
+def open_pdfium(path, *, password=None):
     # PDFium calls must be serialized even when they use different documents.
-    with _PDFIUM_LOCK, pdfium.PdfDocument(path) as document:
+    with _PDFIUM_LOCK, pdfium.PdfDocument(path, password=password) as document:
         yield document
 
 

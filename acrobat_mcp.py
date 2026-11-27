@@ -30,13 +30,28 @@ from guided_actions import new_directory, prepare_native, read_action
 from mcp.server import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 from pydantic import BaseModel, ConfigDict, Field
+from core.phase1_mcp import SafeRedactionToolError, register_phase1
+
+
+class AcrobatMCPServer(MCPServer):
+    async def call_tool(self, name, arguments, context=None):
+        if name != "pdf_redact_and_sanitize":
+            return await super().call_tool(name, arguments, context)
+        try:
+            return await super().call_tool(name, arguments, context)
+        except ToolError as error:
+            # The generic MCP validation error includes rejected input values.
+            # Redaction arguments may contain the exact text being removed.
+            if isinstance(error.__cause__, SafeRedactionToolError):
+                raise ToolError(str(error.__cause__)) from None
+            raise ToolError("INVALID_OR_FAILED_REDACTION_REQUEST") from None
 
 LOCK = threading.RLock()
 PD_SAVE_FULL = 0x0001
 PD_SAVE_COPY = 0x0002
 READ = {"readOnlyHint": True, "destructiveHint": False, "idempotentHint": True, "openWorldHint": False}
 WRITE = {"readOnlyHint": False, "destructiveHint": False, "idempotentHint": False, "openWorldHint": False}
-mcp = MCPServer(
+mcp = AcrobatMCPServer(
     "acrobat-local",
     instructions=(
         "Use the installed Windows Acrobat through official IAC/COM, locally. "
@@ -710,6 +725,9 @@ def acrobat_add_note(params: NoteInput) -> dict:
             raise ToolError("Acrobat could not create the text annotation")
         note = rectangle = page = None
         return publish(document, output)
+
+
+register_phase1(mcp, READ, WRITE)
 
 
 if __name__ == "__main__":
