@@ -1,0 +1,11 @@
+Acrobat Local Agent
+Copyright 2026 Nolanlaw
+
+This product is licensed under the Apache License, Version 2.0.
+It is an independent open-source project and is not affiliated with, endorsed by,
+or sponsored by Adobe Inc. Adobe and Adobe Acrobat are registered trademarks
+or trademarks of Adobe Inc. in the United States and/or other countries.
+
+See THIRD_PARTY_NOTICES.md and SBOM.json for third-party dependency attributions,
+including dynamic wheel notices (OpenCV FFmpeg LGPL-2.1-or-later) and optional
+external validators (veraPDF GPL-3.0-or-later OR MPL-2.0).
