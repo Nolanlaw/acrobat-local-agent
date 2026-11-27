@@ -21,6 +21,10 @@ ANCHOR = b"BT /F1 16 Tf 24 70 Td (PUBLIC ANCHOR) Tj ET\n"
 REMOVABLE = b"BT /F1 17 Tf 27 266 Td (VAULTRECORD) Tj ET\n"
 RECT = (20, 244, 334, 325)
 BOX = b"q 0 g 20 244 314 81 re f Q\n"
+RESIDUE_CASES = {
+    1: "text_in_redacted_region", 2: "form_xobject", 3: "structure_text", 4: "metadata_xmp",
+    5: "embedded_attachment", 6: "incremental_revision", 7: "embedded_image_ocr",
+}
 
 
 def xmp(pdf):
@@ -71,6 +75,36 @@ def add_widget(pdf, page, *, name, value, rect):
     if "/Annots" not in page.obj:
         page.obj.Annots = pk.Array()
     page.obj.Annots.append(widget)
+
+
+def residue_fixture(target, index):
+    """Retain one class of synthetic residue under a visual black box."""
+    if index == 6:
+        old = simple_pdf(target.with_suffix(".prior.pdf"), ANCHOR + REMOVABLE)
+        update_page_contents(old, target, ANCHOR + BOX)
+        if SECRET in PdfReader(target).pages[0].extract_text() or target.read_bytes().count(b"%%EOF") <= 1:
+            raise AssertionError("Historical-residue fixture is invalid")
+        return target
+    with pk.Pdf.new() as pdf:
+        injections = {
+            1: REMOVABLE,
+            2: b"q 1 0 0 1 26 260 cm /F Do Q q 1 0 0 1 33 284 cm /F Do Q ",
+            7: b"q 300 0 0 80 24 244 cm /Scan Do Q ",
+        }
+        page = page_with_content(pdf, ANCHOR + injections.get(index, b"") + BOX)
+        if index == 2:
+            nested = form(pdf, b"BT /F1 16 Tf 0 0 Td (VAULTRECORD) Tj ET")
+            page.Resources.XObject = pk.Dictionary(F=nested)
+        if index == 3:
+            structure(pdf, page)
+        if index == 4:
+            xmp(pdf)
+        if index == 5:
+            attach(pdf, "notes.txt", SECRET.encode(), "text/plain")
+        if index == 7:
+            page.Resources.XObject = pk.Dictionary(Scan=image_stream(pdf, image_data()))
+        pdf.save(target, fix_metadata_version=False)
+    return target
 
 
 class RedactionTests(unittest.TestCase):
@@ -258,39 +292,9 @@ class RedactionTests(unittest.TestCase):
                     self.assertFalse(candidate.attachments)
 
     def test_independent_oracle_detects_all_seven_false_redactions(self):
-        def fake_pdf(target, index):
-            if index == 6:
-                old = simple_pdf(self.directory / "old-revision.pdf", ANCHOR + REMOVABLE)
-                update_page_contents(old, target, ANCHOR + BOX)
-                self.assertNotIn(SECRET, PdfReader(target).pages[0].extract_text())
-                self.assertGreater(target.read_bytes().count(b"%%EOF"), 1)
-                return
-            with pk.Pdf.new() as pdf:
-                injections = {
-                    1: REMOVABLE,
-                    2: b"q 1 0 0 1 26 260 cm /F Do Q q 1 0 0 1 33 284 cm /F Do Q ",
-                    7: b"q 300 0 0 80 24 244 cm /Scan Do Q ",
-                }
-                page = page_with_content(pdf, ANCHOR + injections.get(index, b"") + BOX)
-                if index == 2:
-                    nested = form(pdf, b"BT /F1 16 Tf 0 0 Td (VAULTRECORD) Tj ET")
-                    page.Resources.XObject = pk.Dictionary(F=nested)
-                if index == 3:
-                    structure(pdf, page)
-                if index == 4:
-                    xmp(pdf)
-                if index == 5:
-                    attach(pdf, "notes.txt", SECRET.encode(), "text/plain")
-                if index == 7:
-                    page.Resources.XObject = pk.Dictionary(Scan=image_stream(pdf, image_data()))
-                pdf.save(target, fix_metadata_version=False)
-
-        expected = {1: "text_in_redacted_region", 2: "form_xobject", 3: "structure_text", 4: "metadata_xmp",
-                    5: "embedded_attachment", 6: "incremental_revision", 7: "embedded_image_ocr"}
-        for index, category in expected.items():
+        for index, category in RESIDUE_CASES.items():
             with self.subTest(injection=index):
-                fake = self.directory / f"fake-{index}.pdf"
-                fake_pdf(fake, index)
+                fake = residue_fixture(self.directory / f"fake-{index}.pdf", index)
                 with self.assertRaisesRegex(RedactionError, "REDACTION_RESIDUE_DETECTED") as error:
                     verify_redaction_zero_residue(fake, regions=[Region(1, RECT)], keywords=[SECRET])
                 self.assertIn(category, {row["category"] for row in error.exception.receipt["findings"]},

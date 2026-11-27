@@ -97,6 +97,19 @@ class PreflightRouter:
         self.verapdf = verapdf
         self.timeout = timeout
 
+    def workflow_check(self, source: Path, profile_name: str, *, fingerprint=None, dictionary_key=None) -> dict:
+        """Run an exact installed Acrobat profile with fixups omitted."""
+        before = file_identity(source)
+        keywords = {"fingerprint": fingerprint} if fingerprint else {}
+        result = self.acrobat.preflight_check(source, profile_name, installed=True, bOmitFixups=True, **keywords)
+        errors = result.get("errors")
+        if (type(errors) is not int or errors < 0 or result.get("fixed") != 0
+                or result.get("dirty_after") != result.get("dirty_before") or file_identity(source) != before):
+            raise PreflightError("PREFLIGHT_CHECK_FAILED", "Profile check changed the input or returned incomplete evidence")
+        return {"engine": "acrobat_preflight", "mode": "check_only", "bOmitFixups": True,
+                "profile": profile_name, "fingerprint": fingerprint, "dictionary_key": dictionary_key,
+                "input_sha256": before.sha256, "acrobat": result}
+
     def check_only(self, source: Path, standard: str, *, profile_name: str | None = None) -> dict:
         route = route_standard(standard)
         before = file_identity(source)

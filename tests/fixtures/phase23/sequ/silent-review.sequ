@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://ns.adobe.com/acrobat/workflow/2012" title="Review fixture" majorVersion="1" minorVersion="0">
+  <Group label="Offline review copy">
+    <Command name="GeneralInfo" promptUser="false" pauseBefore="false">
+      <Items>
+        <Item name="Title" type="text" value="Review fixture result"/>
+        <Item name="Author" type="text" value="leave original"/>
+        <Items name="LeaveAsIs"><Item name="Author" type="boolean" value="true"/></Items>
+      </Items>
+    </Command>
+    <Command name="OpenInfo" promptUser="false">
+      <Items>
+        <Item name="DisplayDocTitle" type="boolean" value="true"/>
+        <Item name="HideToolbar" type="boolean" value="true"/>
+        <Item name="Magnification" type="text" value="125%"/>
+        <Item name="PageNum" type="text" value="1"/>
+        <Items name="LeaveAsIs"><Item name="HideToolbar" type="boolean" value="true"/></Items>
+      </Items>
+    </Command>
+    <Command name="RemoveHiddenInfo" promptUser="false">
+      <Items>
+        <Item name="RmAnnots" type="boolean" value="false"/>
+        <Item name="RmAttachments" type="boolean" value="false"/>
+        <Item name="RmBookmarks" type="boolean" value="false"/>
+        <Item name="RmDeletedContent" type="boolean" value="false"/>
+        <Item name="RmFormFields" type="boolean" value="false"/>
+        <Item name="RmHiddenLayers" type="boolean" value="false"/>
+        <Item name="RmHiddenText" type="boolean" value="true"/>
+        <Item name="RmLinksActionsJS" type="boolean" value="false"/>
+        <Item name="RmMetadata" type="boolean" value="false"/>
+        <Item name="RmOverlappingObjects" type="boolean" value="false"/>
+        <Item name="RmSearchIndex" type="boolean" value="true"/>
+      </Items>
+    </Command>
+    <Command name="COMP:AddWatermark" promptUser="false"/>
+    <Command name="COMP:AddHeadFoot" promptUser="false"/>
+    <Command name="CALS:Preflight" promptUser="false">
+      <Items>
+        <Item name="CALS_PREFLIGHT_CMD_OMIT_FIXUPS" type="boolean" value="true"/>
+        <Item name="CALS_PREFLIGHT_CMD_PROFILE_NAME" type="text" value="Local test profile"/>
+        <Item name="CALS_PREFLIGHT_CMD_PROFILE_FINGERPRINT" type="text" value="P01234567890123456789012345678901"/>
+        <Item name="CALS_PREFLIGHT_CMD_PROFILE_DICTKEY" type="text" value="Local_Profile"/>
+        <Item name="CALS_PREFLIGHT_CMD_REP_DISPLAY" type="boolean" value="false"/>
+      </Items>
+    </Command>
+    <Command name="Optimize" promptUser="false"/>
+    <Command name="WorkflowPlaybackSaveFiles" promptUser="false">
+      <Items><Item name="DocSaveDestType" type="string" value="WorkflowPlaybackSaveAs"/></Items>
+    </Command>
+  </Group>
+</Workflow>

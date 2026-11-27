@@ -1,0 +1,2618 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "application",
+      "bom-ref": "acrobat-local-agent",
+      "name": "Acrobat Local Agent"
+    },
+    "properties": [
+      {
+        "name": "acrobat:environment",
+        "value": "Windows x64, CPython 3.12"
+      },
+      {
+        "name": "acrobat:inventory_scope",
+        "value": "Base and benchmark dependency closure; selected observed native wheel components"
+      },
+      {
+        "name": "acrobat:python_distributions",
+        "value": "71"
+      },
+      {
+        "name": "acrobat:pymupdf_family_distributions",
+        "value": "0"
+      },
+      {
+        "name": "acrobat:fitz_importable",
+        "value": "false"
+      },
+      {
+        "name": "acrobat:external_esig_dss",
+        "value": "not bundled"
+      },
+      {
+        "name": "acrobat:adobe_acrobat",
+        "value": "host installation, not bundled"
+      },
+      {
+        "name": "acrobat:license_scope",
+        "value": "Python licenses cover the named projects. See each wheel's bundled notices for third-party code."
+      },
+      {
+        "name": "acrobat:pyhanko_dependency_root",
+        "value": "pkg:pypi/pyhanko@0.38.2"
+      },
+      {
+        "name": "acrobat:pyhanko_external_trust",
+        "value": "site configuration"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/aiohappyeyeballs@2.7.1",
+      "purl": "pkg:pypi/aiohappyeyeballs@2.7.1",
+      "name": "aiohappyeyeballs",
+      "version": "2.7.1",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "PSF-2.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "acrobat:license_basis",
+          "value": "installed METADATA License"
+        },
+        {
+          "name": "acrobat:direct_dependency",
+          "value": "false"
+        },
+        {
+          "name": "acrobat:wheel_notices",
+          "value": "[\"aiohappyeyeballs-2.7.1.dist-info/licenses/LICENSE\"]"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/aiohttp@3.14.5",
+      "purl": "pkg:pypi/aiohttp@3.14.5",
+      "name": "aiohttp",
+      "version": "3.14.5",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "Apache-2.0 AND MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "acrobat:license_basis",
+          "value": "installed METADATA License-Expression"
+        },
+        {
+          "name": "acrobat:direct_dependency",
+          "value": "false"
+        },
+        {
+          "name": "acrobat:wheel_notices",
+          "value": "[\"aiohttp-3.14.5.dist-info/licenses/LICENSE.txt\",\"aiohttp-3.14.5.dist-info/licenses/vendor/llhttp/LICENSE\"]"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/aiosignal@1.4.0",
+      "purl": "pkg:pypi/aiosignal@1.4.0",
+      "name": "aiosignal",
+      "version": "1.4.0",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "acrobat:license_basis",
+          "value": "installed METADATA License"
+        },
+        {
+          "name": "acrobat:direct_dependency",
+          "value": "false"
+        },
+        {
+          "name": "acrobat:wheel_notices",
+          "value": "[\"aiosignal-1.4.0.dist-info/licenses/LICENSE\"]"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/annotated-types@0.8.0",
+      "purl": "pkg:pypi/annotated-types@0.8.0",
+      "name": "annotated-types",
+      "version": "0.8.0",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "acrobat:license_basis",
+          "value": "installed METADATA License-Expression"
+        },
+        {
+          "name": "acrobat:direct_dependency",
+          "value": "false"
+        },
+        {
+          "name": "acrobat:wheel_notices",
+          "value": "[\"annotated_types-0.8.0.dist-info/licenses/LICENSE\"]"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/anyio@4.16.0",
+      "purl": "pkg:pypi/anyio@4.16.0",
+      "name": "anyio",
+      "version": "4.16.0",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "acrobat:license_basis",
+          "value": "installed METADATA License-Expression"
+        },
+        {
+          "name": "acrobat:direct_dependency",
+          "value": "false"
+        },
+        {
+          "name": "acrobat:wheel_notices",
+          "value": "[\"anyio-4.16.0.dist-info/licenses/LICENSE\"]"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/asn1crypto@1.5.1",
+      "purl": "pkg:pypi/asn1crypto@1.5.1",
+      "name": "asn1crypto",
+      "version": "1.5.1",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "acrobat:license_basis",
+          "value": "installed METADATA License"
+        },
+        {
+          "name": "acrobat:direct_dependency",
+          "value": "false"
+        },
+        {
+          "name": "acrobat:wheel_notices",
+          "value": "[\"asn1crypto-1.5.1.dist-info/LICENSE\"]"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/attrs@26.1.0",
+      "purl": "pkg:pypi/attrs@26.1.0",
+      "name": "attrs",
+      "version": "26.1.0",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "acrobat:license_basis",
+          "value": "installed METADATA License-Expression"
+        },
+        {
+          "name": "acrobat:direct_dependency",
+          "value": "false"
+        },
+        {
+          "name": "acrobat:wheel_notices",
+          "value": "[\"attrs-26.1.0.dist-info/licenses/LICENSE\"]"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/certifi@2026.11.20",
+      "purl": "pkg:pypi/certifi@2026.11.20",
+      "name": "certifi",
+      "version": "2026.11.20",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "MPL-2.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "acrobat:license_basis",
+          "value": "installed METADATA License"
+        },
+        {
+          "name": "acrobat:direct_dependency",
+          "value": "false"
+        },
+        {
+          "name": "acrobat:wheel_notices",
+          "value": "[\"certifi-2026.11.20.dist-info/licenses/LICENSE\"]"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/cffi@2.1.1",
+      "purl": "pkg:pypi/cffi@2.1.1",
+      "name": "cffi",
+      "version": "2.1.1",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "MIT-0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "acrobat:license_basis",
+          "value": "installed METADATA License-Expression"
+        },
+        {
+          "name": "acrobat:direct_dependency",
+          "value": "false"
+        },
+        {
+          "name": "acrobat:wheel_notices",
+          "value": "[\"cffi-2.1.1.dist-info/licenses/LICENSE\"]"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/click@8.5.1",
+      "purl": "pkg:pypi/click@8.5.1",
+      "name": "click",
+      "version": "8.5.1",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "acrobat:license_basis",
+          "value": "installed METADATA License-Expression"
+        },
+        {
+          "name": "acrobat:direct_dependency",
+          "value": "false"
+        },
+        {
+          "name": "acrobat:wheel_notices",
+          "value": "[\"click-8.5.1.dist-info/licenses/LICENSE.txt\"]"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/colorama@0.4.6",
+      "purl": "pkg:pypi/colorama@0.4.6",
+      "name": "colorama",
+      "version": "0.4.6",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "acrobat:license_basis",
+          "value": "colorama dist-info/LICENSE.txt"
+        },
+        {
+          "name": "acrobat:direct_dependency",
+          "value": "false"
+        },
+        {
+          "name": "acrobat:wheel_notices",
+          "value": "[\"colorama-0.4.6.dist-info/licenses/LICENSE.txt\"]"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/cryptography@50.0.2",
+      "purl": "pkg:pypi/cryptography@50.0.2",
+      "name": "cryptography",
+      "version": "50.0.2",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "Apache-2.0 OR BSD-3-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "acrobat:license_basis",
+          "value": "installed METADATA License-Expression"
+        },
+        {
+          "name": "acrobat:direct_dependency",
+          "value": "false"
+        },
+        {
+          "name": "acrobat:wheel_notices",
+          "value": "[\"cryptography-50.0.2.dist-info/licenses/LICENSE\",\"cryptography-50.0.2.dist-info/licenses/LICENSE.APACHE\",\"cryptography-50.0.2.dist-info/licenses/LICENSE.BSD\"]"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/et-xmlfile@2.0.0",
+      "purl": "pkg:pypi/et-xmlfile@2.0.0",
+      "name": "et-xmlfile",
+      "version": "2.0.0",
+      "scope": "optional",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "acrobat:license_basis",
+          "value": "installed METADATA License"
+        },
+        {
+          "name": "acrobat:direct_dependency",
+          "value": "false"
+        },
+        {
+          "name": "acrobat:wheel_notices",
+          "value": "[]"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/flatbuffers@25.12.19",
+      "purl": "pkg:pypi/flatbuffers@25.12.19",
+      "name": "flatbuffers",
+      "version": "25.12.19",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "acrobat:license_basis",
+          "value": "installed METADATA License"
+        },
+        {
+          "name": "acrobat:direct_dependency",
+          "value": "false"
+        },
+        {
+          "name": "acrobat:wheel_notices",
+          "value": "[]"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/frozenlist@1.8.0",
+      "purl": "pkg:pypi/frozenlist@1.8.0",
+      "name": "frozenlist",
+      "version": "1.8.0",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "acrobat:license_basis",
+          "value": "installed METADATA License"
+        },
+        {
+          "name": "acrobat:direct_dependency",
+          "value": "false"
+        },
+        {
+          "name": "acrobat:wheel_notices",
+          "value": "[\"frozenlist-1.8.0.dist-info/licenses/LICENSE\"]"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/h11@0.16.0",
+      "purl": "pkg:pypi/h11@0.16.0",
+      "name": "h11",
+      "version": "0.16.0",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "acrobat:license_basis",
+          "value": "installed METADATA License"
+        },
+        {
+          "name": "acrobat:direct_dependency",
+          "value": "false"
+        },
+        {
+          "name": "acrobat:wheel_notices",
+          "value": "[\"h11-0.16.0.dist-info/licenses/LICENSE.txt\"]"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/httpcore2@2.16.2",
+      "purl": "pkg:pypi/httpcore2@2.16.2",
+      "name": "httpcore2",
+      "version": "2.16.2",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "acrobat:license_basis",
+          "value": "installed METADATA License-Expression"
+        },
+        {
+          "name": "acrobat:direct_dependency",
+          "value": "false"
+        },
+        {
+          "name": "acrobat:wheel_notices",
+          "value": "[\"httpcore2-2.16.2.dist-info/licenses/LICENSE.md\"]"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/httpx2@2.16.2",
+      "purl": "pkg:pypi/httpx2@2.16.2",
+      "name": "httpx2",
+      "version": "2.16.2",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "acrobat:license_basis",
+          "value": "installed METADATA License-Expression"
+        },
+        {
+          "name": "acrobat:direct_dependency",
+          "value": "false"
+        },
+        {
+          "name": "acrobat:wheel_notices",
+          "value": "[\"httpx2-2.16.2.dist-info/licenses/LICENSE.md\"]"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/idna@3.20",
+      "purl": "pkg:pypi/idna@3.20",
+      "name": "idna",
+      "version": "3.20",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "acrobat:license_basis",
+          "value": "installed METADATA License-Expression"
+        },
+        {
+          "name": "acrobat:direct_dependency",
+          "value": "false"
+        },
+        {
+          "name": "acrobat:wheel_notices",
+          "value": "[\"idna-3.20.dist-info/licenses/LICENSE.md\"]"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/iniconfig@2.3.1",
+      "purl": "pkg:pypi/iniconfig@2.3.1",
+      "name": "iniconfig",
+      "version": "2.3.1",
+      "scope": "optional",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "acrobat:license_basis",
+          "value": "installed METADATA License-Expression"
+        },
+        {
+          "name": "acrobat:direct_dependency",
+          "value": "false"
+        },
+        {
+          "name": "acrobat:wheel_notices",
+          "value": "[\"iniconfig-2.3.1.dist-info/licenses/LICENSE\"]"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/jsonschema@4.26.0",
+      "purl": "pkg:pypi/jsonschema@4.26.0",
+      "name": "jsonschema",
+      "version": "4.26.0",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "acrobat:license_basis",
+          "value": "installed METADATA License-Expression"
+        },
+        {
+          "name": "acrobat:direct_dependency",
+          "value": "false"
+        },
+        {
+          "name": "acrobat:wheel_notices",
+          "value": "[\"jsonschema-4.26.0.dist-info/licenses/COPYING\"]"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/jsonschema-specifications@2025.9.1",
+      "purl": "pkg:pypi/jsonschema-specifications@2025.9.1",
+      "name": "jsonschema-specifications",
+      "version": "2025.9.1",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "acrobat:license_basis",
+          "value": "installed METADATA License-Expression"
+        },
+        {
+          "name": "acrobat:direct_dependency",
+          "value": "false"
+        },
+        {
+          "name": "acrobat:wheel_notices",
+          "value": "[\"jsonschema_specifications-2025.9.1.dist-info/licenses/COPYING\"]"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/lxml@6.1.3",
+      "purl": "pkg:pypi/lxml@6.1.3",
+      "name": "lxml",
+      "version": "6.1.3",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "acrobat:license_basis",
+          "value": "installed METADATA License"
+        },
+        {
+          "name": "acrobat:direct_dependency",
+          "value": "false"
+        },
+        {
+          "name": "acrobat:wheel_notices",
+          "value": "[\"lxml-6.1.3.dist-info/licenses/LICENSE.txt\",\"lxml-6.1.3.dist-info/licenses/LICENSES.txt\"]"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/mcp@2.3.0",
+      "purl": "pkg:pypi/mcp@2.3.0",
+      "name": "mcp",
+      "version": "2.3.0",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "acrobat:license_basis",
+          "value": "installed METADATA License"
+        },
+        {
+          "name": "acrobat:direct_dependency",
+          "value": "true"
+        },
+        {
+          "name": "acrobat:wheel_notices",
+          "value": "[\"mcp-2.3.0.dist-info/licenses/LICENSE\"]"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/mcp-types@2.3.0",
+      "purl": "pkg:pypi/mcp-types@2.3.0",
+      "name": "mcp-types",
+      "version": "2.3.0",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "acrobat:license_basis",
+          "value": "installed METADATA License"
+        },
+        {
+          "name": "acrobat:direct_dependency",
+          "value": "false"
+        },
+        {
+          "name": "acrobat:wheel_notices",
+          "value": "[\"mcp_types-2.3.0.dist-info/licenses/LICENSE\"]"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/multidict@7.2.1",
+      "purl": "pkg:pypi/multidict@7.2.1",
+      "name": "multidict",
+      "version": "7.2.1",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "acrobat:license_basis",
+          "value": "installed METADATA License-Expression"
+        },
+        {
+          "name": "acrobat:direct_dependency",
+          "value": "false"
+        },
+        {
+          "name": "acrobat:wheel_notices",
+          "value": "[\"multidict-7.2.1.dist-info/licenses/LICENSE\"]"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/numpy@2.2.6",
+      "purl": "pkg:pypi/numpy@2.2.6",
+      "name": "numpy",
+      "version": "2.2.6",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "acrobat:license_basis",
+          "value": "NumPy dist-info/LICENSE.txt (main project)"
+        },
+        {
+          "name": "acrobat:direct_dependency",
+          "value": "true"
+        },
+        {
+          "name": "acrobat:wheel_notices",
+          "value": "[\"numpy/_core/include/numpy/random/LICENSE.txt\",\"numpy/ma/LICENSE\",\"numpy/random/LICENSE.md\",\"numpy-2.2.6.dist-info/LICENSE.txt\"]"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/onnxruntime@1.32.0",
+      "purl": "pkg:pypi/onnxruntime@1.32.0",
+      "name": "onnxruntime",
+      "version": "1.32.0",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "acrobat:license_basis",
+          "value": "installed METADATA License"
+        },
+        {
+          "name": "acrobat:direct_dependency",
+          "value": "false"
+        },
+        {
+          "name": "acrobat:wheel_notices",
+          "value": "[\"onnxruntime/LICENSE\",\"onnxruntime/ThirdPartyNotices.txt\"]"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/opencv-python@5.0.0.93",
+      "purl": "pkg:pypi/opencv-python@5.0.0.93",
+      "name": "opencv-python",
+      "version": "5.0.0.93",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "acrobat:license_basis",
+          "value": "installed METADATA License"
+        },
+        {
+          "name": "acrobat:direct_dependency",
+          "value": "true"
+        },
+        {
+          "name": "acrobat:wheel_notices",
+          "value": "[\"cv2/LICENSE-3RD-PARTY.txt\",\"cv2/LICENSE.txt\",\"opencv_python-5.0.0.93.dist-info/LICENSE-3RD-PARTY.txt\",\"opencv_python-5.0.0.93.dist-info/LICENSE.txt\"]"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/openpyxl@3.1.5",
+      "purl": "pkg:pypi/openpyxl@3.1.5",
+      "name": "openpyxl",
+      "version": "3.1.5",
+      "scope": "optional",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "acrobat:license_basis",
+          "value": "installed METADATA License"
+        },
+        {
+          "name": "acrobat:direct_dependency",
+          "value": "true"
+        },
+        {
+          "name": "acrobat:wheel_notices",
+          "value": "[]"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/opentelemetry-api@1.45.2",
+      "purl": "pkg:pypi/opentelemetry-api@1.45.2",
+      "name": "opentelemetry-api",
+      "version": "1.45.2",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "acrobat:license_basis",
+          "value": "installed METADATA License-Expression"
+        },
+        {
+          "name": "acrobat:direct_dependency",
+          "value": "false"
+        },
+        {
+          "name": "acrobat:wheel_notices",
+          "value": "[\"opentelemetry_api-1.45.2.dist-info/licenses/LICENSE\"]"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/oscrypto@1.3.0",
+      "purl": "pkg:pypi/oscrypto@1.3.0",
+      "name": "oscrypto",
+      "version": "1.3.0",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "acrobat:license_basis",
+          "value": "installed METADATA License"
+        },
+        {
+          "name": "acrobat:direct_dependency",
+          "value": "false"
+        },
+        {
+          "name": "acrobat:wheel_notices",
+          "value": "[\"oscrypto-1.3.0.dist-info/LICENSE\"]"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/packaging@26.4",
+      "purl": "pkg:pypi/packaging@26.4",
+      "name": "packaging",
+      "version": "26.4",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "Apache-2.0 OR BSD-2-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "acrobat:license_basis",
+          "value": "installed METADATA License-Expression"
+        },
+        {
+          "name": "acrobat:direct_dependency",
+          "value": "false"
+        },
+        {
+          "name": "acrobat:wheel_notices",
+          "value": "[\"packaging-26.4.dist-info/licenses/LICENSE\",\"packaging-26.4.dist-info/licenses/LICENSE.APACHE\",\"packaging-26.4.dist-info/licenses/LICENSE.BSD\"]"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pikepdf@10.18.3",
+      "purl": "pkg:pypi/pikepdf@10.18.3",
+      "name": "pikepdf",
+      "version": "10.18.3",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "MPL-2.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "acrobat:license_basis",
+          "value": "installed METADATA License-Expression"
+        },
+        {
+          "name": "acrobat:direct_dependency",
+          "value": "true"
+        },
+        {
+          "name": "acrobat:wheel_notices",
+          "value": "[\"pikepdf-10.18.3.dist-info/licenses/LICENSE.txt\",\"pikepdf-10.18.3.dist-info/licenses/third-party-licenses/CC-BY-4.0-veraPDF.txt\",\"pikepdf-10.18.3.dist-info/licenses/third-party-licenses/GCC-exception-3.1.txt\",\"pikepdf-10.18.3.dist-info/licenses/third-party-licenses/GPL-3.0.txt\",\"pikepdf-10.18.3.dist-info/licenses/third-party-licenses/README.md\",\"pikepdf-10.18.3.dist-info/licenses/third-party-licenses/libjpeg-turbo-README.ijg.txt\",\"pikepdf-10.18.3.dist-info/licenses/third-party-licenses/libjpeg-turbo.txt\",\"pikepdf-10.18.3.dist-info/licenses/third-party-licenses/microsoft-visual-cpp-runtime.txt\",\"pikepdf-10.18.3.dist-info/licenses/third-party-licenses/openssl.txt\",\"pikepdf-10.18.3.dist-info/licenses/third-party-licenses/pdfminer.six.txt\",\"pikepdf-10.18.3.dist-info/licenses/third-party-licenses/qpdf.txt\",\"pikepdf-10.18.3.dist-info/licenses/third-party-licenses/sRGB-icc-profile.txt\",\"pikepdf-10.18.3.dist-info/licenses/third-party-licenses/zlib.txt\"]"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pillow@13.0.0",
+      "purl": "pkg:pypi/pillow@13.0.0",
+      "name": "pillow",
+      "version": "13.0.0",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "MIT-CMU"
+        }
+      ],
+      "properties": [
+        {
+          "name": "acrobat:license_basis",
+          "value": "installed METADATA License-Expression"
+        },
+        {
+          "name": "acrobat:direct_dependency",
+          "value": "true"
+        },
+        {
+          "name": "acrobat:wheel_notices",
+          "value": "[\"pillow-13.0.0.dist-info/licenses/LICENSE\"]"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pluggy@1.7.0",
+      "purl": "pkg:pypi/pluggy@1.7.0",
+      "name": "pluggy",
+      "version": "1.7.0",
+      "scope": "optional",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "acrobat:license_basis",
+          "value": "installed METADATA License"
+        },
+        {
+          "name": "acrobat:direct_dependency",
+          "value": "false"
+        },
+        {
+          "name": "acrobat:wheel_notices",
+          "value": "[\"pluggy-1.7.0.dist-info/licenses/LICENSE\"]"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/propcache@0.5.4",
+      "purl": "pkg:pypi/propcache@0.5.4",
+      "name": "propcache",
+      "version": "0.5.4",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "acrobat:license_basis",
+          "value": "installed METADATA License"
+        },
+        {
+          "name": "acrobat:direct_dependency",
+          "value": "false"
+        },
+        {
+          "name": "acrobat:wheel_notices",
+          "value": "[\"propcache-0.5.4.dist-info/licenses/LICENSE\",\"propcache-0.5.4.dist-info/licenses/NOTICE\"]"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/protobuf@7.36.2",
+      "purl": "pkg:pypi/protobuf@7.36.2",
+      "name": "protobuf",
+      "version": "7.36.2",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "acrobat:license_basis",
+          "value": "installed METADATA License"
+        },
+        {
+          "name": "acrobat:direct_dependency",
+          "value": "false"
+        },
+        {
+          "name": "acrobat:wheel_notices",
+          "value": "[\"protobuf-7.36.2.dist-info/LICENSE\"]"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pyclipper@1.4.0",
+      "purl": "pkg:pypi/pyclipper@1.4.0",
+      "name": "pyclipper",
+      "version": "1.4.0",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "acrobat:license_basis",
+          "value": "installed METADATA License"
+        },
+        {
+          "name": "acrobat:direct_dependency",
+          "value": "false"
+        },
+        {
+          "name": "acrobat:wheel_notices",
+          "value": "[\"pyclipper-1.4.0.dist-info/licenses/LICENSE\"]"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pycparser@3.12",
+      "purl": "pkg:pypi/pycparser@3.12",
+      "name": "pycparser",
+      "version": "3.12",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "acrobat:license_basis",
+          "value": "installed METADATA License-Expression"
+        },
+        {
+          "name": "acrobat:direct_dependency",
+          "value": "false"
+        },
+        {
+          "name": "acrobat:wheel_notices",
+          "value": "[\"pycparser-3.12.dist-info/licenses/LICENSE\"]"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pydantic@2.14.3",
+      "purl": "pkg:pypi/pydantic@2.14.3",
+      "name": "pydantic",
+      "version": "2.14.3",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "acrobat:license_basis",
+          "value": "installed METADATA License-Expression"
+        },
+        {
+          "name": "acrobat:direct_dependency",
+          "value": "true"
+        },
+        {
+          "name": "acrobat:wheel_notices",
+          "value": "[\"pydantic-2.14.3.dist-info/licenses/LICENSE\"]"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pydantic-core@2.50.4",
+      "purl": "pkg:pypi/pydantic-core@2.50.4",
+      "name": "pydantic-core",
+      "version": "2.50.4",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "acrobat:license_basis",
+          "value": "installed METADATA License-Expression"
+        },
+        {
+          "name": "acrobat:direct_dependency",
+          "value": "false"
+        },
+        {
+          "name": "acrobat:wheel_notices",
+          "value": "[\"pydantic_core-2.50.4.dist-info/licenses/LICENSE\"]"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pygments@2.21.0",
+      "purl": "pkg:pypi/pygments@2.21.0",
+      "name": "pygments",
+      "version": "2.21.0",
+      "scope": "optional",
+      "licenses": [
+        {
+          "expression": "BSD-2-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "acrobat:license_basis",
+          "value": "installed METADATA License-Expression"
+        },
+        {
+          "name": "acrobat:direct_dependency",
+          "value": "false"
+        },
+        {
+          "name": "acrobat:wheel_notices",
+          "value": "[\"pygments-2.21.0.dist-info/licenses/AUTHORS\",\"pygments-2.21.0.dist-info/licenses/LICENSE\"]"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pyhanko@0.38.2",
+      "purl": "pkg:pypi/pyhanko@0.38.2",
+      "name": "pyhanko",
+      "version": "0.38.2",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "acrobat:license_basis",
+          "value": "installed METADATA License-Expression"
+        },
+        {
+          "name": "acrobat:direct_dependency",
+          "value": "true"
+        },
+        {
+          "name": "acrobat:wheel_notices",
+          "value": "[\"pyhanko-0.38.2.dist-info/licenses/LICENSE\",\"pyhanko-0.38.2.dist-info/licenses/src/pyhanko/pdf_utils/LICENSE.PyPDF2\"]"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pyhanko-certvalidator@0.33.0",
+      "purl": "pkg:pypi/pyhanko-certvalidator@0.33.0",
+      "name": "pyhanko-certvalidator",
+      "version": "0.33.0",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "acrobat:license_basis",
+          "value": "installed METADATA License-Expression"
+        },
+        {
+          "name": "acrobat:direct_dependency",
+          "value": "true"
+        },
+        {
+          "name": "acrobat:wheel_notices",
+          "value": "[\"pyhanko_certvalidator-0.33.0.dist-info/licenses/LICENSE\"]"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pyjwt@2.15.1",
+      "purl": "pkg:pypi/pyjwt@2.15.1",
+      "name": "pyjwt",
+      "version": "2.15.1",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "acrobat:license_basis",
+          "value": "installed METADATA License-Expression"
+        },
+        {
+          "name": "acrobat:direct_dependency",
+          "value": "false"
+        },
+        {
+          "name": "acrobat:wheel_notices",
+          "value": "[\"pyjwt-2.15.1.dist-info/licenses/AUTHORS.rst\",\"pyjwt-2.15.1.dist-info/licenses/LICENSE\"]"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pypdf@6.21.4",
+      "purl": "pkg:pypi/pypdf@6.21.4",
+      "name": "pypdf",
+      "version": "6.21.4",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "acrobat:license_basis",
+          "value": "installed METADATA License-Expression"
+        },
+        {
+          "name": "acrobat:direct_dependency",
+          "value": "true"
+        },
+        {
+          "name": "acrobat:wheel_notices",
+          "value": "[\"pypdf-6.21.4.dist-info/licenses/LICENSE\"]"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pypdfium2@5.15.2",
+      "purl": "pkg:pypi/pypdfium2@5.15.2",
+      "name": "pypdfium2",
+      "version": "5.15.2",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "Apache-2.0 OR BSD-3-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "acrobat:license_basis",
+          "value": "pypdfium2 dist-info/licenses/LICENSES"
+        },
+        {
+          "name": "acrobat:direct_dependency",
+          "value": "true"
+        },
+        {
+          "name": "acrobat:wheel_notices",
+          "value": "[\"pypdfium2-5.15.2.dist-info/licenses/BUILD_LICENSES/SHARED/Apache-2.0.txt\",\"pypdfium2-5.15.2.dist-info/licenses/BUILD_LICENSES/abseil.txt\",\"pypdfium2-5.15.2.dist-info/licenses/BUILD_LICENSES/agg23.txt\",\"pypdfium2-5.15.2.dist-info/licenses/BUILD_LICENSES/all_except_musl/llvm-libc.txt\",\"pypdfium2-5.15.2.dist-info/licenses/BUILD_LICENSES/android/catapult.txt\",\"pypdfium2-5.15.2.dist-info/licenses/BUILD_LICENSES/android/cpu_features.txt\",\"pypdfium2-5.15.2.dist-info/licenses/BUILD_LICENSES/android/libunwind.txt\",\"pypdfium2-5.15.2.dist-info/licenses/BUILD_LICENSES/cibw_musl/libgcc_and_libstdc++.txt\",\"pypdfium2-5.15.2.dist-info/licenses/BUILD_LICENSES/dragonbox-Apache2-LLVM.txt\",\"pypdfium2-5.15.2.dist-info/licenses/BUILD_LICENSES/dragonbox-Boost.txt\",\"pypdfium2-5.15.2.dist-info/licenses/BUILD_LICENSES/fast_float.txt\",\"pypdfium2-5.15.2.dist-info/licenses/BUILD_LICENSES/freetype.txt\",\"pypdfium2-5.15.2.dist-info/licenses/BUILD_LICENSES/harfbuzz.txt\",\"pypdfium2-5.15.2.dist-info/licenses/BUILD_LICENSES/highway.txt\",\"pypdfium2-5.15.2.dist-info/licenses/BUILD_LICENSES/icu.txt\",\"pypdfium2-5.15.2.dist-info/licenses/BUILD_LICENSES/lcms.txt\",\"pypdfium2-5.15.2.dist-info/licenses/BUILD_LICENSES/libjpeg_turbo.ijg\",\"pypdfium2-5.15.2.dist-info/licenses/BUILD_LICENSES/libjpeg_turbo.md\",\"pypdfium2-5.15.2.dist-info/licenses/BUILD_LICENSES/libopenjpeg.txt\",\"pypdfium2-5.15.2.dist-info/licenses/BUILD_LICENSES/libpng.txt\",\"pypdfium2-5.15.2.dist-info/licenses/BUILD_LICENSES/libtiff.txt\",\"pypdfium2-5.15.2.dist-info/licenses/BUILD_LICENSES/pbin_and_sbuild/brotli.txt\",\"pypdfium2-5.15.2.dist-info/licenses/BUILD_LICENSES/pbin_and_sbuild/libyuv.txt\",\"pypdfium2-5.15.2.dist-info/licenses/BUILD_LICENSES/pbin_musl/musl.txt\",\"pypdfium2-5.15.2.dist-info/licenses/BUILD_LICENSES/pdfium-binaries.txt\",\"pypdfium2-5.15.2.dist-info/licenses/BUILD_LICENSES/pdfium.txt\",\"pypdfium2-5.15.2.dist-info/licenses/BUILD_LICENSES/simdutf.txt\",\"pypdfium2-5.15.2.dist-info/licenses/BUILD_LICENSES/v8_xfa/bigint.txt\",\"pypdfium2-5.15.2.dist-info/licenses/BUILD_LICENSES/v8_xfa/fdlibm.txt\",\"pypdfium2-5.15.2.dist-info/licenses/BUILD_LICENSES/v8_xfa/fp16.txt\",\"pypdfium2-5.15.2.dist-info/licenses/BUILD_LICENSES/v8_xfa/inspector_protocol.txt\",\"pypdfium2-5.15.2.dist-info/licenses/BUILD_LICENSES/v8_xfa/strongtalk.txt\",\"pypdfium2-5.15.2.dist-info/licenses/BUILD_LICENSES/v8_xfa/v8.txt\",\"pypdfium2-5.15.2.dist-info/licenses/BUILD_LICENSES/zlib.txt\",\"pypdfium2-5.15.2.dist-info/licenses/LICENSES/Apache-2.0.txt\",\"pypdfium2-5.15.2.dist-info/licenses/LICENSES/BSD-3-Clause.txt\",\"pypdfium2-5.15.2.dist-info/licenses/LICENSES/CC-BY-4.0.txt\"]"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pytest@9.2.0",
+      "purl": "pkg:pypi/pytest@9.2.0",
+      "name": "pytest",
+      "version": "9.2.0",
+      "scope": "optional",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "acrobat:license_basis",
+          "value": "installed METADATA License-Expression"
+        },
+        {
+          "name": "acrobat:direct_dependency",
+          "value": "true"
+        },
+        {
+          "name": "acrobat:wheel_notices",
+          "value": "[\"pytest-9.2.0.dist-info/licenses/LICENSE\"]"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/python-docx@1.2.0",
+      "purl": "pkg:pypi/python-docx@1.2.0",
+      "name": "python-docx",
+      "version": "1.2.0",
+      "scope": "optional",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "acrobat:license_basis",
+          "value": "installed METADATA License"
+        },
+        {
+          "name": "acrobat:direct_dependency",
+          "value": "true"
+        },
+        {
+          "name": "acrobat:wheel_notices",
+          "value": "[\"python_docx-1.2.0.dist-info/licenses/LICENSE\"]"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/python-multipart@0.0.34",
+      "purl": "pkg:pypi/python-multipart@0.0.34",
+      "name": "python-multipart",
+      "version": "0.0.34",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "acrobat:license_basis",
+          "value": "installed METADATA License-Expression"
+        },
+        {
+          "name": "acrobat:direct_dependency",
+          "value": "false"
+        },
+        {
+          "name": "acrobat:wheel_notices",
+          "value": "[\"python_multipart-0.0.34.dist-info/licenses/LICENSE.txt\"]"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/python-pptx@1.0.2",
+      "purl": "pkg:pypi/python-pptx@1.0.2",
+      "name": "python-pptx",
+      "version": "1.0.2",
+      "scope": "optional",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "acrobat:license_basis",
+          "value": "installed METADATA License"
+        },
+        {
+          "name": "acrobat:direct_dependency",
+          "value": "true"
+        },
+        {
+          "name": "acrobat:wheel_notices",
+          "value": "[\"python_pptx-1.0.2.dist-info/LICENSE\"]"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pywin32@312",
+      "purl": "pkg:pypi/pywin32@312",
+      "name": "pywin32",
+      "version": "312",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "acrobat:license_basis",
+          "value": "pywin32 dist-info/licenses/win32/License.txt (main project)"
+        },
+        {
+          "name": "acrobat:direct_dependency",
+          "value": "true"
+        },
+        {
+          "name": "acrobat:wheel_notices",
+          "value": "[\"adodbapi/license.txt\",\"pythonwin/License.txt\",\"pythonwin/Scintilla-License.txt\",\"pythonwin/pywin/idle/LICENSE.txt\",\"pywin32-312.dist-info/licenses/adodbapi/license.txt\",\"pywin32-312.dist-info/licenses/com/License.txt\",\"pywin32-312.dist-info/licenses/com/win32comext/mapi/src/MAPIStubLibrary/LICENSE\",\"pywin32-312.dist-info/licenses/isapi/README.txt\",\"pywin32-312.dist-info/licenses/pythonwin/License.txt\",\"pywin32-312.dist-info/licenses/pythonwin/Scintilla/License.txt\",\"pywin32-312.dist-info/licenses/pythonwin/pywin/idle/LICENSE.txt\",\"pywin32-312.dist-info/licenses/win32/License.txt\",\"win32/License.txt\",\"win32com/License.txt\",\"win32comext/License.txt\",\"win32comext/mapi/MAPIStubLibrary-License.txt\",\"win32comext/mapi/NOTICE.md\"]"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pyyaml@6.0.4",
+      "purl": "pkg:pypi/pyyaml@6.0.4",
+      "name": "pyyaml",
+      "version": "6.0.4",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "acrobat:license_basis",
+          "value": "installed METADATA License"
+        },
+        {
+          "name": "acrobat:direct_dependency",
+          "value": "false"
+        },
+        {
+          "name": "acrobat:wheel_notices",
+          "value": "[\"pyyaml-6.0.4.dist-info/licenses/LICENSE\"]"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/rapidocr-onnxruntime@1.4.4",
+      "purl": "pkg:pypi/rapidocr-onnxruntime@1.4.4",
+      "name": "rapidocr-onnxruntime",
+      "version": "1.4.4",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "acrobat:license_basis",
+          "value": "installed METADATA License"
+        },
+        {
+          "name": "acrobat:direct_dependency",
+          "value": "true"
+        },
+        {
+          "name": "acrobat:wheel_notices",
+          "value": "[]"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/referencing@0.37.0",
+      "purl": "pkg:pypi/referencing@0.37.0",
+      "name": "referencing",
+      "version": "0.37.0",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "acrobat:license_basis",
+          "value": "installed METADATA License-Expression"
+        },
+        {
+          "name": "acrobat:direct_dependency",
+          "value": "false"
+        },
+        {
+          "name": "acrobat:wheel_notices",
+          "value": "[\"referencing-0.37.0.dist-info/licenses/COPYING\"]"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/rpds-py@2026.9.1",
+      "purl": "pkg:pypi/rpds-py@2026.9.1",
+      "name": "rpds-py",
+      "version": "2026.9.1",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "acrobat:license_basis",
+          "value": "installed METADATA License-Expression"
+        },
+        {
+          "name": "acrobat:direct_dependency",
+          "value": "false"
+        },
+        {
+          "name": "acrobat:wheel_notices",
+          "value": "[\"rpds_py-2026.9.1.dist-info/licenses/LICENSE\"]"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/shapely@2.2.0",
+      "purl": "pkg:pypi/shapely@2.2.0",
+      "name": "shapely",
+      "version": "2.2.0",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "acrobat:license_basis",
+          "value": "installed METADATA License-Expression"
+        },
+        {
+          "name": "acrobat:direct_dependency",
+          "value": "false"
+        },
+        {
+          "name": "acrobat:wheel_notices",
+          "value": "[\"shapely-2.2.0.dist-info/licenses/LICENSE.txt\",\"shapely-2.2.0.dist-info/licenses/LICENSE_GEOS\",\"shapely-2.2.0.dist-info/licenses/LICENSE_win32\"]"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/six@1.17.0",
+      "purl": "pkg:pypi/six@1.17.0",
+      "name": "six",
+      "version": "1.17.0",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "acrobat:license_basis",
+          "value": "installed METADATA License"
+        },
+        {
+          "name": "acrobat:direct_dependency",
+          "value": "false"
+        },
+        {
+          "name": "acrobat:wheel_notices",
+          "value": "[\"six-1.17.0.dist-info/LICENSE\"]"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/sse-starlette@3.7.1",
+      "purl": "pkg:pypi/sse-starlette@3.7.1",
+      "name": "sse-starlette",
+      "version": "3.7.1",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "acrobat:license_basis",
+          "value": "installed METADATA License-Expression"
+        },
+        {
+          "name": "acrobat:direct_dependency",
+          "value": "false"
+        },
+        {
+          "name": "acrobat:wheel_notices",
+          "value": "[\"sse_starlette-3.7.1.dist-info/licenses/AUTHORS\",\"sse_starlette-3.7.1.dist-info/licenses/LICENSE\"]"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/starlette@1.10.0",
+      "purl": "pkg:pypi/starlette@1.10.0",
+      "name": "starlette",
+      "version": "1.10.0",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "acrobat:license_basis",
+          "value": "installed METADATA License-Expression"
+        },
+        {
+          "name": "acrobat:direct_dependency",
+          "value": "false"
+        },
+        {
+          "name": "acrobat:wheel_notices",
+          "value": "[\"starlette-1.10.0.dist-info/licenses/LICENSE.md\"]"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/tqdm@4.70.1",
+      "purl": "pkg:pypi/tqdm@4.70.1",
+      "name": "tqdm",
+      "version": "4.70.1",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "MPL-2.0 AND MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "acrobat:license_basis",
+          "value": "installed METADATA License"
+        },
+        {
+          "name": "acrobat:direct_dependency",
+          "value": "false"
+        },
+        {
+          "name": "acrobat:wheel_notices",
+          "value": "[\"tqdm-4.70.1.dist-info/licenses/LICENCE\"]"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/truststore@0.10.5",
+      "purl": "pkg:pypi/truststore@0.10.5",
+      "name": "truststore",
+      "version": "0.10.5",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "acrobat:license_basis",
+          "value": "installed METADATA License-Expression"
+        },
+        {
+          "name": "acrobat:direct_dependency",
+          "value": "false"
+        },
+        {
+          "name": "acrobat:wheel_notices",
+          "value": "[\"truststore-0.10.5.dist-info/licenses/LICENSE\"]"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/typing-extensions@4.16.0",
+      "purl": "pkg:pypi/typing-extensions@4.16.0",
+      "name": "typing-extensions",
+      "version": "4.16.0",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "PSF-2.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "acrobat:license_basis",
+          "value": "installed METADATA License-Expression"
+        },
+        {
+          "name": "acrobat:direct_dependency",
+          "value": "false"
+        },
+        {
+          "name": "acrobat:wheel_notices",
+          "value": "[\"typing_extensions-4.16.0.dist-info/licenses/LICENSE\"]"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/typing-inspection@0.4.5",
+      "purl": "pkg:pypi/typing-inspection@0.4.5",
+      "name": "typing-inspection",
+      "version": "0.4.5",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "acrobat:license_basis",
+          "value": "installed METADATA License-Expression"
+        },
+        {
+          "name": "acrobat:direct_dependency",
+          "value": "false"
+        },
+        {
+          "name": "acrobat:wheel_notices",
+          "value": "[\"typing_inspection-0.4.5.dist-info/licenses/LICENSE\"]"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/tzdata@2026.6",
+      "purl": "pkg:pypi/tzdata@2026.6",
+      "name": "tzdata",
+      "version": "2026.6",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "acrobat:license_basis",
+          "value": "installed METADATA License"
+        },
+        {
+          "name": "acrobat:direct_dependency",
+          "value": "false"
+        },
+        {
+          "name": "acrobat:wheel_notices",
+          "value": "[\"tzdata-2026.6.dist-info/licenses/LICENSE\",\"tzdata-2026.6.dist-info/licenses/licenses/LICENSE_APACHE\"]"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/tzlocal@5.4.5",
+      "purl": "pkg:pypi/tzlocal@5.4.5",
+      "name": "tzlocal",
+      "version": "5.4.5",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "acrobat:license_basis",
+          "value": "installed METADATA License-Expression"
+        },
+        {
+          "name": "acrobat:direct_dependency",
+          "value": "false"
+        },
+        {
+          "name": "acrobat:wheel_notices",
+          "value": "[\"tzlocal-5.4.5.dist-info/licenses/LICENSE.txt\"]"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/uritools@7.0.1",
+      "purl": "pkg:pypi/uritools@7.0.1",
+      "name": "uritools",
+      "version": "7.0.1",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "acrobat:license_basis",
+          "value": "installed METADATA License-Expression"
+        },
+        {
+          "name": "acrobat:direct_dependency",
+          "value": "false"
+        },
+        {
+          "name": "acrobat:wheel_notices",
+          "value": "[\"uritools-7.0.1.dist-info/licenses/LICENSE\"]"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/uvicorn@0.54.0",
+      "purl": "pkg:pypi/uvicorn@0.54.0",
+      "name": "uvicorn",
+      "version": "0.54.0",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "acrobat:license_basis",
+          "value": "installed METADATA License-Expression"
+        },
+        {
+          "name": "acrobat:direct_dependency",
+          "value": "false"
+        },
+        {
+          "name": "acrobat:wheel_notices",
+          "value": "[\"uvicorn-0.54.0.dist-info/licenses/LICENSE.md\"]"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/xlsxwriter@3.3.4",
+      "purl": "pkg:pypi/xlsxwriter@3.3.4",
+      "name": "xlsxwriter",
+      "version": "3.3.4",
+      "scope": "optional",
+      "licenses": [
+        {
+          "expression": "BSD-2-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "acrobat:license_basis",
+          "value": "installed METADATA License-Expression"
+        },
+        {
+          "name": "acrobat:direct_dependency",
+          "value": "false"
+        },
+        {
+          "name": "acrobat:wheel_notices",
+          "value": "[\"xlsxwriter-3.3.4.dist-info/licenses/LICENSE.txt\"]"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/yarl@1.25.1",
+      "purl": "pkg:pypi/yarl@1.25.1",
+      "name": "yarl",
+      "version": "1.25.1",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "acrobat:license_basis",
+          "value": "installed METADATA License"
+        },
+        {
+          "name": "acrobat:direct_dependency",
+          "value": "false"
+        },
+        {
+          "name": "acrobat:wheel_notices",
+          "value": "[\"yarl-1.25.1.dist-info/licenses/LICENSE\",\"yarl-1.25.1.dist-info/licenses/NOTICE\"]"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "native:opencv-ffmpeg",
+      "name": "FFmpeg for OpenCV video I/O",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "LGPL-2.1-or-later"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://www.ffmpeg.org/legal.html"
+        }
+      ],
+      "properties": [
+        {
+          "name": "acrobat:files",
+          "value": "[\"cv2/opencv_videoio_ffmpeg500_64.dll\"]"
+        },
+        {
+          "name": "acrobat:license_notice",
+          "value": "cv2/LICENSE-3RD-PARTY.txt"
+        },
+        {
+          "name": "acrobat:library_versions",
+          "value": "{\"avcodec\": \"61.19.100\", \"avformat\": \"61.7.100\", \"avutil\": \"59.39.100\", \"swscale\": \"8.3.100\"}"
+        },
+        {
+          "name": "acrobat:version_basis",
+          "value": "OpenCV build information"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7aabff029d1fa47cf56ede4dbbe05dc62da3208f07cd16471d4c966a33f9aa31"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "native:pdfium",
+      "name": "PDFium",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://pdfium.googlesource.com/pdfium/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "acrobat:files",
+          "value": "[\"pypdfium2_raw/pdfium.dll\"]"
+        },
+        {
+          "name": "acrobat:version_basis",
+          "value": "pypdfium2_raw/version.json"
+        },
+        {
+          "name": "acrobat:license_notice",
+          "value": "See the wheel's BUILD_LICENSES directory for PDFium and bundled library notices"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "42d87f68957d745ce9377dfb1d8d63691e19082a7ec29ff421d22779d3142b29"
+        }
+      ],
+      "version": "159.0.8149.0"
+    },
+    {
+      "type": "library",
+      "bom-ref": "native:qpdf",
+      "name": "qpdf",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/qpdf/qpdf"
+        }
+      ],
+      "properties": [
+        {
+          "name": "acrobat:files",
+          "value": "[\"pikepdf.libs/qpdf30-14efc7eef6c9cae2095b94960308fa11.dll\"]"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "89f100b8ee54db3e5e1574418b57d39284e00d840e14e6f4e7dfcfbdc7a036aa"
+        }
+      ],
+      "version": "12.4.2"
+    },
+    {
+      "type": "library",
+      "bom-ref": "native:geos",
+      "name": "GEOS",
+      "scope": "required",
+      "licenses": [
+        {
+          "expression": "LGPL-2.1-or-later"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://libgeos.org/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "acrobat:files",
+          "value": "[\"shapely.libs/geos-bf067cd6ff74ee0ad5f3ff52c7ef08c9.dll\", \"shapely.libs/geos_c-6dd9fd915eef8a7928285416bef1e666.dll\"]"
+        },
+        {
+          "name": "acrobat:license_notice",
+          "value": "Shapely dist-info/licenses/LICENSE_GEOS"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0948bdb5c70b82e5055b55e9419b78d68372b1d0ec877277fa6e79276f6299b9"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "6e65985b30831761887de3217853a720147626b18cb41668cd2bdc43d1bcded1"
+        }
+      ],
+      "version": "3.14.1"
+    },
+    {
+      "type": "application",
+      "bom-ref": "external:verapdf",
+      "name": "veraPDF CLI / validation library",
+      "scope": "optional",
+      "licenses": [
+        {
+          "expression": "GPL-3.0-or-later OR MPL-2.0"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/veraPDF/veraPDF-library#licensing"
+        }
+      ],
+      "properties": [
+        {
+          "name": "acrobat:distribution",
+          "value": "external; omitted from the Python release environment"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "acrobat-local-agent",
+      "dependsOn": [
+        "pkg:pypi/mcp@2.3.0",
+        "pkg:pypi/numpy@2.2.6",
+        "pkg:pypi/opencv-python@5.0.0.93",
+        "pkg:pypi/openpyxl@3.1.5",
+        "pkg:pypi/pikepdf@10.18.3",
+        "pkg:pypi/pillow@13.0.0",
+        "pkg:pypi/pydantic@2.14.3",
+        "pkg:pypi/pyhanko-certvalidator@0.33.0",
+        "pkg:pypi/pyhanko@0.38.2",
+        "pkg:pypi/pypdf@6.21.4",
+        "pkg:pypi/pypdfium2@5.15.2",
+        "pkg:pypi/pytest@9.2.0",
+        "pkg:pypi/python-docx@1.2.0",
+        "pkg:pypi/python-pptx@1.0.2",
+        "pkg:pypi/pywin32@312",
+        "pkg:pypi/rapidocr-onnxruntime@1.4.4"
+      ]
+    },
+    {
+      "ref": "external:verapdf",
+      "dependsOn": []
+    },
+    {
+      "ref": "native:geos",
+      "dependsOn": []
+    },
+    {
+      "ref": "native:opencv-ffmpeg",
+      "dependsOn": []
+    },
+    {
+      "ref": "native:pdfium",
+      "dependsOn": []
+    },
+    {
+      "ref": "native:qpdf",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/aiohappyeyeballs@2.7.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/aiohttp@3.14.5",
+      "dependsOn": [
+        "pkg:pypi/aiohappyeyeballs@2.7.1",
+        "pkg:pypi/aiosignal@1.4.0",
+        "pkg:pypi/attrs@26.1.0",
+        "pkg:pypi/frozenlist@1.8.0",
+        "pkg:pypi/multidict@7.2.1",
+        "pkg:pypi/propcache@0.5.4",
+        "pkg:pypi/typing-extensions@4.16.0",
+        "pkg:pypi/yarl@1.25.1"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/aiosignal@1.4.0",
+      "dependsOn": [
+        "pkg:pypi/frozenlist@1.8.0",
+        "pkg:pypi/typing-extensions@4.16.0"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/annotated-types@0.8.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/anyio@4.16.0",
+      "dependsOn": [
+        "pkg:pypi/idna@3.20",
+        "pkg:pypi/typing-extensions@4.16.0"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/asn1crypto@1.5.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/attrs@26.1.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/certifi@2026.11.20",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/cffi@2.1.1",
+      "dependsOn": [
+        "pkg:pypi/pycparser@3.12"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/click@8.5.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/colorama@0.4.6",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/cryptography@50.0.2",
+      "dependsOn": [
+        "pkg:pypi/cffi@2.1.1"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/et-xmlfile@2.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/flatbuffers@25.12.19",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/frozenlist@1.8.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/h11@0.16.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/httpcore2@2.16.2",
+      "dependsOn": [
+        "pkg:pypi/h11@0.16.0",
+        "pkg:pypi/truststore@0.10.5"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/httpx2@2.16.2",
+      "dependsOn": [
+        "pkg:pypi/anyio@4.16.0",
+        "pkg:pypi/httpcore2@2.16.2",
+        "pkg:pypi/idna@3.20",
+        "pkg:pypi/truststore@0.10.5",
+        "pkg:pypi/typing-extensions@4.16.0"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/idna@3.20",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/iniconfig@2.3.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/jsonschema-specifications@2025.9.1",
+      "dependsOn": [
+        "pkg:pypi/referencing@0.37.0"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/jsonschema@4.26.0",
+      "dependsOn": [
+        "pkg:pypi/attrs@26.1.0",
+        "pkg:pypi/jsonschema-specifications@2025.9.1",
+        "pkg:pypi/referencing@0.37.0",
+        "pkg:pypi/rpds-py@2026.9.1"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/lxml@6.1.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/mcp-types@2.3.0",
+      "dependsOn": [
+        "pkg:pypi/pydantic@2.14.3",
+        "pkg:pypi/typing-extensions@4.16.0"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/mcp@2.3.0",
+      "dependsOn": [
+        "pkg:pypi/anyio@4.16.0",
+        "pkg:pypi/httpx2@2.16.2",
+        "pkg:pypi/jsonschema@4.26.0",
+        "pkg:pypi/mcp-types@2.3.0",
+        "pkg:pypi/opentelemetry-api@1.45.2",
+        "pkg:pypi/pydantic@2.14.3",
+        "pkg:pypi/pyjwt@2.15.1",
+        "pkg:pypi/python-multipart@0.0.34",
+        "pkg:pypi/pywin32@312",
+        "pkg:pypi/sse-starlette@3.7.1",
+        "pkg:pypi/starlette@1.10.0",
+        "pkg:pypi/typing-extensions@4.16.0",
+        "pkg:pypi/typing-inspection@0.4.5",
+        "pkg:pypi/uvicorn@0.54.0"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/multidict@7.2.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/numpy@2.2.6",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/onnxruntime@1.32.0",
+      "dependsOn": [
+        "pkg:pypi/flatbuffers@25.12.19",
+        "pkg:pypi/numpy@2.2.6",
+        "pkg:pypi/packaging@26.4",
+        "pkg:pypi/protobuf@7.36.2"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/opencv-python@5.0.0.93",
+      "dependsOn": [
+        "native:opencv-ffmpeg",
+        "pkg:pypi/numpy@2.2.6"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/openpyxl@3.1.5",
+      "dependsOn": [
+        "pkg:pypi/et-xmlfile@2.0.0"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/opentelemetry-api@1.45.2",
+      "dependsOn": [
+        "pkg:pypi/typing-extensions@4.16.0"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/oscrypto@1.3.0",
+      "dependsOn": [
+        "pkg:pypi/asn1crypto@1.5.1"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/packaging@26.4",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/pikepdf@10.18.3",
+      "dependsOn": [
+        "native:qpdf",
+        "pkg:pypi/lxml@6.1.3",
+        "pkg:pypi/packaging@26.4",
+        "pkg:pypi/pillow@13.0.0"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/pillow@13.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/pluggy@1.7.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/propcache@0.5.4",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/protobuf@7.36.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/pyclipper@1.4.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/pycparser@3.12",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/pydantic-core@2.50.4",
+      "dependsOn": [
+        "pkg:pypi/typing-extensions@4.16.0"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/pydantic@2.14.3",
+      "dependsOn": [
+        "pkg:pypi/annotated-types@0.8.0",
+        "pkg:pypi/pydantic-core@2.50.4",
+        "pkg:pypi/typing-extensions@4.16.0",
+        "pkg:pypi/typing-inspection@0.4.5"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/pygments@2.21.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/pyhanko-certvalidator@0.33.0",
+      "dependsOn": [
+        "pkg:pypi/aiohttp@3.14.5",
+        "pkg:pypi/asn1crypto@1.5.1",
+        "pkg:pypi/certifi@2026.11.20",
+        "pkg:pypi/cryptography@50.0.2",
+        "pkg:pypi/oscrypto@1.3.0",
+        "pkg:pypi/uritools@7.0.1"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/pyhanko@0.38.2",
+      "dependsOn": [
+        "pkg:pypi/aiohttp@3.14.5",
+        "pkg:pypi/asn1crypto@1.5.1",
+        "pkg:pypi/cryptography@50.0.2",
+        "pkg:pypi/lxml@6.1.3",
+        "pkg:pypi/pyhanko-certvalidator@0.33.0",
+        "pkg:pypi/tzlocal@5.4.5"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/pyjwt@2.15.1",
+      "dependsOn": [
+        "pkg:pypi/cryptography@50.0.2"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/pypdf@6.21.4",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/pypdfium2@5.15.2",
+      "dependsOn": [
+        "native:pdfium"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/pytest@9.2.0",
+      "dependsOn": [
+        "pkg:pypi/colorama@0.4.6",
+        "pkg:pypi/iniconfig@2.3.1",
+        "pkg:pypi/packaging@26.4",
+        "pkg:pypi/pluggy@1.7.0",
+        "pkg:pypi/pygments@2.21.0"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/python-docx@1.2.0",
+      "dependsOn": [
+        "pkg:pypi/lxml@6.1.3",
+        "pkg:pypi/typing-extensions@4.16.0"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/python-multipart@0.0.34",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/python-pptx@1.0.2",
+      "dependsOn": [
+        "pkg:pypi/lxml@6.1.3",
+        "pkg:pypi/pillow@13.0.0",
+        "pkg:pypi/typing-extensions@4.16.0",
+        "pkg:pypi/xlsxwriter@3.3.4"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/pywin32@312",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/pyyaml@6.0.4",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/rapidocr-onnxruntime@1.4.4",
+      "dependsOn": [
+        "pkg:pypi/numpy@2.2.6",
+        "pkg:pypi/onnxruntime@1.32.0",
+        "pkg:pypi/opencv-python@5.0.0.93",
+        "pkg:pypi/pillow@13.0.0",
+        "pkg:pypi/pyclipper@1.4.0",
+        "pkg:pypi/pyyaml@6.0.4",
+        "pkg:pypi/shapely@2.2.0",
+        "pkg:pypi/six@1.17.0",
+        "pkg:pypi/tqdm@4.70.1"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/referencing@0.37.0",
+      "dependsOn": [
+        "pkg:pypi/attrs@26.1.0",
+        "pkg:pypi/rpds-py@2026.9.1",
+        "pkg:pypi/typing-extensions@4.16.0"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/rpds-py@2026.9.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/shapely@2.2.0",
+      "dependsOn": [
+        "native:geos",
+        "pkg:pypi/numpy@2.2.6"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/six@1.17.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/sse-starlette@3.7.1",
+      "dependsOn": [
+        "pkg:pypi/anyio@4.16.0",
+        "pkg:pypi/starlette@1.10.0"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/starlette@1.10.0",
+      "dependsOn": [
+        "pkg:pypi/anyio@4.16.0",
+        "pkg:pypi/typing-extensions@4.16.0"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/tqdm@4.70.1",
+      "dependsOn": [
+        "pkg:pypi/colorama@0.4.6"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/truststore@0.10.5",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/typing-extensions@4.16.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/typing-inspection@0.4.5",
+      "dependsOn": [
+        "pkg:pypi/typing-extensions@4.16.0"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/tzdata@2026.6",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/tzlocal@5.4.5",
+      "dependsOn": [
+        "pkg:pypi/tzdata@2026.6"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/uritools@7.0.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/uvicorn@0.54.0",
+      "dependsOn": [
+        "pkg:pypi/click@8.5.1",
+        "pkg:pypi/h11@0.16.0"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/xlsxwriter@3.3.4",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/yarl@1.25.1",
+      "dependsOn": [
+        "pkg:pypi/idna@3.20",
+        "pkg:pypi/multidict@7.2.1",
+        "pkg:pypi/propcache@0.5.4"
+      ]
+    }
+  ]
+}

@@ -19,22 +19,30 @@ import pypdfium2 as pdfium
 import win32com.client
 from desktop_pdf import (
     add_bates_numbers,
-    assemble_with_bookmarks,
     extract_page_text_fast,
     form_candidates,
     searchable_pdf,
     unsigned_pdf_reader,
 )
 from engines.pdf_geometry import open_pdfium
+from engines.page_operations import assemble_with_page_labels
 from guided_actions import new_directory, prepare_native, read_action
 from mcp.server import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 from pydantic import BaseModel, ConfigDict, Field
 from core.phase1_mcp import SafeRedactionToolError, register_phase1
+from core.phase23_mcp import PHASE23_NAMES, Phase23ToolError, register_phase23
 
 
 class AcrobatMCPServer(MCPServer):
     async def call_tool(self, name, arguments, context=None):
+        if name in PHASE23_NAMES:
+            try:
+                return await super().call_tool(name, arguments, context)
+            except ToolError as error:
+                if isinstance(error.__cause__, Phase23ToolError):
+                    raise ToolError(str(error.__cause__)) from None
+                raise ToolError("INVALID_OR_FAILED_PHASE23_REQUEST") from None
         if name != "pdf_redact_and_sanitize":
             return await super().call_tool(name, arguments, context)
         try:
@@ -462,7 +470,7 @@ def acrobat_assemble_pdf(params: AssembleInput) -> dict:
             count = int(document.GetNumPages())
             runs = page_runs(wanted, count)
             if params.preserve_bookmarks and runs != [(0, count)]:
-                return assemble_with_bookmarks(sources, output)
+                return assemble_with_page_labels(sources, output)
             fields = field_pages(document)
             for start, length in runs:
                 names = {name for name, pages in fields.items() if any(start <= page < start + length for page in pages)}
@@ -728,6 +736,7 @@ def acrobat_add_note(params: NoteInput) -> dict:
 
 
 register_phase1(mcp, READ, WRITE)
+register_phase23(mcp, READ, WRITE)
 
 
 if __name__ == "__main__":

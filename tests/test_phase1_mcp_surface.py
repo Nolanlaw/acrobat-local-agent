@@ -61,10 +61,13 @@ class McpPhase1Tests(unittest.TestCase):
             async with stdio_client(server, errlog=errlog) as (read, write), ClientSession(read, write) as session:
                 await session.initialize()
                 tools = {tool.name: tool for tool in (await session.list_tools()).tools}
-                self.assertEqual(set(tools), LEGACY_READ | LEGACY_WRITE | PHASE1_READ | PHASE1_WRITE)
-                for name, tool in tools.items():
+                prior_tools = LEGACY_READ | LEGACY_WRITE | PHASE1_READ | PHASE1_WRITE
+                self.assertEqual(prior_tools - tools.keys(), set())
+                for name in sorted(prior_tools):
+                    tool = tools[name]
                     self.assertEqual(tool.input_schema["type"], "object")
                     self.assertEqual(tool.annotations.read_only_hint, name in LEGACY_READ | PHASE1_READ, name)
+                    self.assertEqual(tool.annotations.idempotent_hint, name in LEGACY_READ | PHASE1_READ, name)
                     self.assertFalse(tool.annotations.destructive_hint, name)
                     self.assertEqual(tool.annotations.open_world_hint, name == "pdf_sign", name)
                 self.assertIn("initial_value", str(tools["acrobat_create_form_fields"].input_schema))

@@ -1,0 +1,1 @@
+"""Local Acrobat native adapters."""

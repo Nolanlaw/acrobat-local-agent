@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://ns.adobe.com/acrobat/workflow/2012" title="Blocked regression fixture" majorVersion="1" minorVersion="0">
+  <Group label="Mixed step list">
+    <Command name="GeneralInfo" promptUser="false">
+      <Items><Item name="Title" type="text" value="Never publish for this plan"/></Items>
+    </Command>
+    <Command name="COMP:AddWatermark" promptUser="true"/>
+    <Command name="ExecuteJavaScript" promptUser="false"/>
+    <Command name="Scan:OPT" promptUser="false">
+      <Items><Item name="doOCR" type="boolean" value="true"/></Items>
+    </Command>
+    <Command name="CALS:Preflight" promptUser="false">
+      <Items>
+        <Item name="CALS_PREFLIGHT_CMD_OMIT_FIXUPS" type="boolean" value="false"/>
+        <Item name="CALS_PREFLIGHT_CMD_PROFILE_NAME" type="text" value="Local fix fixture"/>
+      </Items>
+    </Command>
+  </Group>
+</Workflow>

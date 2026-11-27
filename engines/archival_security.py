@@ -28,10 +28,7 @@ def _pdfa_claim(pdf) -> dict | None:
         return {"part": str(part), "conformance": str(metadata.get("pdfaid:conformance", ""))} if part else None
 
 
-def encrypt_and_linearize(source: Path, output: Path, *, user_password: str, owner_password: str,
-                          permissions: dict[str, bool] | None = None, linearize: bool = True,
-                          source_password: str | None = None) -> dict:
-    """Save an R6 AES-256 copy and verify both credentials and permission bits."""
+def aes256_settings(pdf, *, user_password, owner_password, permissions):
     if (not owner_password or owner_password == user_password
             or any("\x00" in value or len(value.encode("utf-8")) > 127 for value in (user_password, owner_password))):
         raise ValueError("Use a distinct nonempty owner password and passwords within the PDF byte limit")
@@ -41,33 +38,48 @@ def encrypt_and_linearize(source: Path, output: Path, *, user_password: str, own
     expected = pikepdf.Permissions(**settings)
     if expected.print_highres and not expected.print_lowres:
         raise ValueError("High-resolution printing requires low-resolution printing permission")
+    if _pdfa_claim(pdf) is not None:
+        raise ValueError("PDF_A_ENCRYPTION_PROHIBITED")
+    encryption = pikepdf.Encryption(owner=owner_password, user=user_password, R=6, aes=True,
+                                    metadata=True, allow=expected)
+    return encryption, expected
+
+
+def verify_aes256(path, *, user_password, owner_password, expected, count, linearize):
+    with pikepdf.Pdf.open(path, password=user_password, attempt_recovery=False) as user:
+        valid = user.check_linearization(stream=io.StringIO()) if user.is_linearized else False
+        info = user.encryption
+        if (not user.user_password_matched or user.owner_password_matched or len(user.pages) != count
+                or info.R != 6 or info.bits != 256 or info.stream_method.name != "aesv3"
+                or info.string_method.name != "aesv3" or user.allow != expected
+                or user.is_linearized != linearize or (linearize and not valid)):
+            raise ValueError("ENCRYPTION_READBACK_FAILED")
+        evidence = {"page_count": count, "encryption": "AES-256", "revision": info.R,
+                    "permissions": user.allow._asdict(), "permissions_mask": info.P,
+                    "linearized": user.is_linearized, "linearization_valid": valid}
+    with pikepdf.Pdf.open(path, password=owner_password, attempt_recovery=False) as owner:
+        if not owner.owner_password_matched:
+            raise ValueError("OWNER_PASSWORD_READBACK_FAILED")
+    return evidence
+
+
+def encrypt_and_linearize(source: Path, output: Path, *, user_password: str, owner_password: str,
+                          permissions: dict[str, bool] | None = None, linearize: bool = True,
+                          source_password: str | None = None) -> dict:
+    """Save an R6 AES-256 copy and verify both credentials and permission bits."""
     with DocumentSession(source, output) as session:
         guard_rewrite(session.staged_path, password=source_password)
         with pikepdf.Pdf.open(session.staged_path, password=source_password or "",
                               allow_overwriting_input=True, attempt_recovery=False) as pdf:
-            if _pdfa_claim(pdf) is not None:
-                raise ValueError("PDF_A_ENCRYPTION_PROHIBITED")
+            encryption, expected = aes256_settings(pdf, user_password=user_password, owner_password=owner_password,
+                                                   permissions=permissions)
             count = len(pdf.pages)
-            pdf.save(session.staged_path, linearize=linearize, min_version="1.7",
-                     encryption=pikepdf.Encryption(owner=owner_password, user=user_password, R=6,
-                                                   aes=True, metadata=True, allow=expected))
+            pdf.save(session.staged_path, linearize=linearize, min_version="1.7", encryption=encryption)
         evidence = {}
 
         def verify(path):
-            with pikepdf.Pdf.open(path, password=user_password, attempt_recovery=False) as user:
-                valid_linearization = user.check_linearization(stream=io.StringIO()) if user.is_linearized else False
-                info = user.encryption
-                if (not user.user_password_matched or user.owner_password_matched or len(user.pages) != count
-                        or info.R != 6 or info.bits != 256 or info.stream_method.name != "aesv3"
-                        or info.string_method.name != "aesv3" or user.allow != expected
-                        or user.is_linearized != linearize or (linearize and not valid_linearization)):
-                    raise ValueError("ENCRYPTION_READBACK_FAILED")
-                evidence.update(page_count=count, encryption="AES-256", revision=info.R,
-                                permissions=user.allow._asdict(), permissions_mask=info.P,
-                                linearized=user.is_linearized, linearization_valid=valid_linearization)
-            with pikepdf.Pdf.open(path, password=owner_password, attempt_recovery=False) as owner:
-                if not owner.owner_password_matched:
-                    raise ValueError("OWNER_PASSWORD_READBACK_FAILED")
+            evidence.update(verify_aes256(path, user_password=user_password, owner_password=owner_password,
+                                         expected=expected, count=count, linearize=linearize))
 
         path = session.commit(verify)
     return {"file_path": str(path), **evidence}
@@ -169,6 +181,28 @@ def list_ocg_layers(source: Path, *, password: str | None = None) -> list[dict]:
         return _ocg_rows(pdf)
 
 
+def apply_ocg_visibility(pdf, layer, visible):
+    before = _ocg_rows(pdf)
+    if not 1 <= layer <= len(before):
+        raise ValueError("Unknown optional content group index")
+    previous = before[layer - 1]
+    if previous["locked"] and previous["visible"] != visible:
+        raise ValueError("OCG_LOCKED")
+    properties = pdf.Root["/OCProperties"]
+    group = properties["/OCGs"][layer - 1]
+    if "/D" not in properties:
+        properties["/D"] = pikepdf.Dictionary()
+    default = properties["/D"]
+    for key, selected in (("/ON", visible), ("/OFF", not visible)):
+        entries = [item for item in default.get(key, []) if item.objgen != group.objgen]
+        default[key] = pikepdf.Array(entries + ([group] if selected else []))
+    usage = group.get("/Usage")
+    if usage is not None and "/View" in usage:
+        usage["/View"]["/ViewState"] = pikepdf.Name("/ON" if visible else "/OFF")
+    before[layer - 1] = {**previous, "visible": visible}
+    return before
+
+
 def _render_digests(path: Path) -> list[str]:
     with open_pdfium(path) as pdf:
         result = []
@@ -183,30 +217,11 @@ def set_ocg_visibility(source: Path, output: Path, *, layer: int, visible: bool,
         guard_rewrite(session.staged_path)
         before_render = _render_digests(session.staged_path) if verify_render else None
         with pikepdf.Pdf.open(session.staged_path, allow_overwriting_input=True, attempt_recovery=False) as pdf:
-            before_layers = _ocg_rows(pdf)
-            if not 1 <= layer <= len(before_layers):
-                raise ValueError("Unknown optional content group index")
-            previous = before_layers[layer - 1]
-            if previous["locked"] and previous["visible"] != visible:
-                raise ValueError("OCG_LOCKED")
-            properties = pdf.Root["/OCProperties"]
-            group = properties["/OCGs"][layer - 1]
-            if "/D" not in properties:
-                properties["/D"] = pikepdf.Dictionary()
-            default = properties["/D"]
-            for key, selected in (("/ON", visible), ("/OFF", not visible)):
-                entries = [item for item in default.get(key, []) if item.objgen != group.objgen]
-                default[key] = pikepdf.Array(entries + ([group] if selected else []))
-            # A view usage application must agree with the explicit default.
-            usage = group.get("/Usage")
-            if usage is not None and "/View" in usage:
-                usage["/View"]["/ViewState"] = pikepdf.Name("/ON" if visible else "/OFF")
+            expected = apply_ocg_visibility(pdf, layer, visible)
             pdf.save(session.staged_path, fix_metadata_version=False)
         evidence = {"render_verified": False, "changed_pages": []}
 
         def verify(path):
-            expected = list(before_layers)
-            expected[layer - 1] = {**previous, "visible": visible}
             if list_ocg_layers(path) != expected:
                 raise ValueError("OCG_READBACK_FAILED")
             if before_render is not None:

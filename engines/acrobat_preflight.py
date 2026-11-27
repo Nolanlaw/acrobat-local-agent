@@ -117,15 +117,18 @@ class AcrobatPreflight:
                     by_audit_fingerprint: auditProfile ? describe(auditProfile) : null}};
         """)
 
-    def preflight_check(self, source: Path, profile: str, *, installed: bool, bOmitFixups: bool) -> dict:
+    def preflight_check(self, source: Path, profile: str, *, installed: bool, bOmitFixups: bool,
+                        fingerprint: str | None = None) -> dict:
         if bOmitFixups is not True:
             raise ValueError("Read-only Preflight requires bOmitFixups=True")
-        lookup = "getProfileByName" if installed else "createComplianceProfile"
+        lookup = "getProfileByFingerPrint" if fingerprint else "getProfileByName" if installed else "createComplianceProfile"
         return evaluate_on_copy(source, f"""
             {_DESCRIBE}
-            var profile = Preflight.{lookup}({json.dumps(profile)});
+            var profile = Preflight.{lookup}({json.dumps(fingerprint or profile)});
             if (!profile || !profile.hasChecks)
                 throw new Error("Acrobat Preflight check profile unavailable");
+            if ({json.dumps(bool(fingerprint))} && String(profile.name) !== {json.dumps(profile)})
+                throw new Error("Acrobat profile name and fingerprint differ");
             var before = Boolean(this.dirty);
             // bOmitFixups is the second positional argument.
             var result = this.preflight(profile, true);

@@ -1,0 +1,3 @@
+LIBRARY AcrobatAgentBridge
+EXPORTS
+    PlugInMain
