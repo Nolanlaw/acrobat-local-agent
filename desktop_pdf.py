@@ -3,18 +3,27 @@
 from __future__ import annotations
 
 import math
+import re
 import tempfile
 import threading
+import unicodedata
+from bisect import bisect_left, bisect_right
+from contextlib import closing
 from pathlib import Path
 
+import pypdfium2 as pdfium
 from mcp.server.mcpserver.exceptions import ToolError
+from pypdf import PdfReader, PdfWriter
+from pypdf.errors import PdfReadError
+
+from core.session import publish_new_file
+from engines.page_model import form_features
+from engines.pdf_geometry import PageFrame, open_pdfium
+from engines.pdf_overlay import TextLine, add_text_overlay, text_width
 
 
 def assemble_with_bookmarks(sources: list[tuple[Path, list[int] | None]], output: Path) -> dict:
     """Use pypdf's native outline import for an explicitly selected page order."""
-    from pypdf import PdfReader, PdfWriter
-    from pypdf.errors import PdfReadError
-
     writer = PdfWriter()
     form_names: set[str] = set()
     total = 0
@@ -82,219 +91,346 @@ def png_ocr(image: bytes) -> list:
         return rows or []
 
 
-def _add_ocr_text(page, results, dpi: float) -> int:
-    import pymupdf as fitz
+def _word_boxes(textpage, frame: PageFrame, words, first: int, last: int) -> list[dict]:
+    boxes = []
+    for index in range(first, last):
+        word = words[index]
+        glyphs = []
+        for offset in range(word.start(), word.end()):
+            char_index = pdfium.raw.FPDFText_GetCharIndexFromTextIndex(textpage, offset)
+            if char_index >= 0:
+                glyphs.append(textpage.get_charbox(char_index))
+        if glyphs:
+            bounds = (min(box[0] for box in glyphs), min(box[1] for box in glyphs),
+                      max(box[2] for box in glyphs), max(box[3] for box in glyphs))
+            boxes.append({"word": index, "text": word.group(), "start_char": word.start(), "end_char": word.end(),
+                          "rect": [round(value, 2) for value in frame.visual_rect(bounds)]})
+    return boxes
 
-    # The pixmap is in rotated visual space. PDF insertion uses unrotated page
-    # coordinates. Fit each recognized line across its OCR polygon's width.
-    units = 72 / dpi
-    font = fitz.Font("china-ss")
-    inserted = 0
-    for points, text, score in results:
+
+def extract_page_text_fast(path: Path, page_index: int, start: int = 0, max_chars: int | None = None, *,
+                           start_word: int | None = None, max_words: int | None = None,
+                           include_word_boxes: bool = False) -> dict:
+    """Read a zero-based page. Character offsets are Unicode code points.
+
+    Word mode uses PDFium text's whitespace-delimited spans. Coordinates are
+    in the rotated crop's space, with origin at the top left.
+    """
+    if start < 0 or (max_chars is not None and max_chars < 1):
+        raise ToolError("Use a nonnegative character offset and a positive character limit")
+    if (start_word is None) != (max_words is None) or (start_word is not None and (start or max_chars is not None)):
+        raise ToolError("Choose either character pagination or a word offset and limit")
+    try:
+        with open_pdfium(path) as document:
+            count = len(document)
+            if not 0 <= page_index < count:
+                raise ToolError(f"Page must be between 1 and {count}: {page_index + 1}")
+            if not pdfium.raw.FPDF_GetDocPermissions(document) & 16:
+                raise ToolError("PDF permissions prevent text extraction")
+            with closing(document[page_index]) as page, closing(page.get_textpage()) as textpage:
+                # This range uses the same layout breaks and indexes as the
+                # native character boxes, including on quarter-turn pages.
+                text = textpage.get_text_range()
+                words = list(re.finditer(r"\S+", text))
+                if start_word is not None:
+                    if not 0 <= start_word <= len(words) or max_words < 1:
+                        raise ToolError(f"start_word must be 0..{len(words)} and max_words must be positive")
+                    first = start_word
+                    last = min(first + max_words, len(words))
+                    start = words[first].start() if first < len(words) else len(text)
+                    stop = words[last].start() if last < len(words) else len(text)
+                    next_word = last if last < len(words) else None
+                else:
+                    if start > len(text):
+                        raise ToolError(f"start_char must not exceed {len(text)}")
+                    stop = min(start + max_chars, len(text)) if max_chars is not None else len(text)
+                    first = bisect_right([word.end() for word in words], start)
+                    last = bisect_left([word.start() for word in words], stop)
+                    next_word = None
+                result = {"file_path": str(path), "page": page_index + 1, "page_count": count,
+                          "word_count": len(words), "start_word": first, "next_word": next_word,
+                          "char_count": len(text), "start_char": start, "next_char": stop if stop < len(text) else None,
+                          "text": text[start:stop], "needs_ocr": not words, "engine": "PDFium (local)"}
+                if include_word_boxes:
+                    result["word_boxes"] = _word_boxes(textpage, PageFrame.from_page(page), words, first, last)
+                return result
+    except (pdfium.PdfiumError, OSError) as error:
+        raise ToolError(f"Could not read PDF page text: {error}") from error
+
+
+def unsigned_pdf_reader(source: Path) -> PdfReader:
+    try:
+        reader = PdfReader(source)
+        if reader.is_encrypted:
+            raise ToolError("Use an unlocked PDF: " + source.name)
+        features = form_features(reader)
+        if features["sig_flags"] > 0 or features["signature_fields"]:
+            raise ToolError("Use a PDF without signature fields: " + source.name)
+        return reader
+    except (OSError, PdfReadError, ValueError) as error:
+        raise ToolError(f"Could not inspect PDF: {error}") from error
+
+
+def _ocr_lines(frame: PageFrame, rows, pixels_per_point: tuple[float, float]) -> list[TextLine]:
+    sx, sy = pixels_per_point
+    lines = []
+    for points, text, score in rows:
         text = text.strip()
         if not text or score < 0.5:
             continue
-        tl, tr, br, bl = [fitz.Point(x * units, y * units) for x, y in points]
-        height = (math.hypot(bl.x-tl.x, bl.y-tl.y) + math.hypot(br.x-tr.x, br.y-tr.y)) / 2
-        width = math.hypot(tr.x-tl.x, tr.y-tl.y)
-        size = max(height * 0.84, 1)
-        advance = font.text_length(text, fontsize=size)
-        if width <= 0 or advance <= 0:
+        tl, tr, br, bl = [(x/sx, y/sy) for x, y in points]
+        dx, dy = br[0]-bl[0], br[1]-bl[1]
+        ux, uy = tl[0]-bl[0], tl[1]-bl[1]
+        height = math.hypot(ux, uy)
+        size = max((height + math.dist(tr, br)) * 0.42, 1)
+        advance = text_width(text, size)
+        if height <= 0 or advance <= 0 or math.hypot(dx, dy) <= 0:
             continue
-        baseline = fitz.Point(bl.x + (tl.x-bl.x)*0.17, bl.y + (tl.y-bl.y)*0.17) * page.derotation_matrix
-        # Scale along the writing direction after page rotation.
-        stretch = width / advance
-        matrix = fitz.Matrix(stretch, 1) if page.rotation % 180 == 0 else fitz.Matrix(1, stretch)
-        if page.insert_text(baseline, text, fontsize=size, fontname="china-ss", render_mode=3,
-                            rotate=page.rotation, morph=(baseline, matrix)) > 0:
-            inserted += 1
-    return inserted
+        matrix = frame.text_matrix(bl[0]+ux*0.17, bl[1]+uy*0.17,
+                                   right=(dx/advance, dy/advance), up=(ux/height, uy/height))
+        lines.append(TextLine(text, size, matrix))
+    return lines
+
+
+def _png(image) -> bytes:
+    import cv2
+
+    ok, encoded = cv2.imencode(".png", image)
+    if not ok:
+        raise ToolError("Could not encode the rendered page for OCR")
+    return encoded.tobytes()
+
+
+def _verify_ocr(candidate: Path, count: int, expected: dict[int, list[str]]) -> None:
+    saved = PdfReader(candidate)
+
+    def compact(text):
+        return "".join(unicodedata.normalize("NFC", text).split())
+
+    with open_pdfium(candidate) as reopened:
+        if len(saved.pages) != count or len(reopened) != count:
+            raise ToolError("Saved OCR PDF page count changed")
+        for number, lines in expected.items():
+            with closing(reopened[number-1]) as page, closing(page.get_textpage()) as textpage:
+                surfaces = (saved.pages[number-1].extract_text(), textpage.get_text_bounded())
+                for engine, text in zip(("pypdf", "PDFium"), surfaces):
+                    content = compact(text)
+                    if any(compact(line) not in content for line in lines):
+                        raise ToolError(f"Saved OCR text did not survive {engine} reopening on page {number}")
 
 
 def searchable_pdf(source: Path, output: Path, pages: list[int] | None, dpi: int, skip_text: bool) -> dict:
-    import pymupdf as fitz
-
     processed, skipped, empty = [], [], []
+    expected = {}
     try:
-        with fitz.open(source) as doc:
-            if doc.needs_pass:
-                raise ToolError("Unlock the PDF before adding an OCR text layer")
-            if doc.get_sigflags() & 1 and doc.get_sigflags() > 0:
-                raise ToolError("OCR would invalidate a digital signature; use an unsigned copy")
-            page_count = len(doc)
-            selected = list(dict.fromkeys(pages)) if pages is not None else list(range(1, len(doc) + 1))
+        reader = unsigned_pdf_reader(source)
+        writer = PdfWriter(clone_from=reader)
+        with open_pdfium(source) as document:
+            count = len(document)
+            selected = list(dict.fromkeys(pages)) if pages is not None else list(range(1, count+1))
             for number in selected:
-                if not 1 <= number <= len(doc):
-                    raise ToolError(f"Page must be between 1 and {len(doc)}: {number}")
+                if not 1 <= number <= count:
+                    raise ToolError(f"Page must be between 1 and {count}: {number}")
             for number in selected:
-                page = doc[number - 1]
-                if skip_text and page.get_text().strip():
-                    skipped.append(number)
-                    continue
-                # Keep an upper bound for a single rendered page, including large plans.
-                scale = min(dpi / 72, math.sqrt(36_000_000 / max(page.rect.get_area(), 1)))
-                pix = page.get_pixmap(matrix=fitz.Matrix(scale, scale), colorspace=fitz.csRGB, annots=False)
-                rows = png_ocr(pix.tobytes("png"))
-                count = _add_ocr_text(page, rows, scale * 72)
-                if count:
-                    processed.append({"page": number, "lines": count, "dpi": round(scale * 72)})
-                else:
+                with closing(document[number-1]) as page, closing(page.get_textpage()) as textpage:
+                    if skip_text and textpage.get_text_bounded().strip():
+                        skipped.append(number)
+                        continue
+                    frame = PageFrame.from_page(page)
+                    width, height = frame.size
+                    if width <= 0 or height <= 0:
+                        raise ToolError(f"Invalid crop box on page {number}")
+                    scale = min(dpi / 72, math.sqrt(36_000_000 / (width * height)))
+                    with closing(page.render(scale=scale, draw_annots=False, may_draw_forms=False)) as bitmap:
+                        rows = png_ocr(_png(bitmap.to_numpy()))
+                        lines = _ocr_lines(frame, rows, (bitmap.width/width, bitmap.height/height))
+                if not lines:
                     empty.append(number)
-            with tempfile.TemporaryDirectory(prefix=".pdf-ocr-", dir=output.parent) as staging:
-                candidate = Path(staging) / output.name
-                doc.save(candidate, deflate=True)
-                with fitz.open(candidate) as reopened:
-                    if len(reopened) != len(doc) or any(not reopened[p["page"]-1].get_text().strip() for p in processed):
-                        raise ToolError("Saved OCR text layer did not survive reopening the PDF")
-                candidate.rename(output)
+                    continue
+                add_text_overlay(writer, writer.pages[number-1], frame, lines, invisible=True)
+                expected[number] = [line.text for line in lines]
+                processed.append({"page": number, "lines": len(lines), "dpi": round(scale * 72)})
+        with tempfile.TemporaryDirectory(prefix=".pdf-ocr-", dir=output.parent) as staging:
+            candidate = Path(staging) / output.name
+            writer.write(candidate)
+            _verify_ocr(candidate, count, expected)
+            publish_new_file(candidate, output)
     except FileExistsError as error:
         raise ToolError("Output exists: " + str(output)) from error
-    except (OSError, RuntimeError, ValueError) as error:
+    except (OSError, RuntimeError, ValueError, PdfReadError, pdfium.PdfiumError) as error:
         raise ToolError(f"Could not produce searchable PDF: {error}") from error
-    return {"file_path": str(output), "page_count": page_count,
-            "processed": processed, "skipped_text": skipped, "no_text_detected": empty,
-            "engine": "RapidOCR PP-OCRv4 (local; Chinese/Latin) + PyMuPDF"}
+    return {"file_path": str(output), "page_count": count, "processed": processed,
+            "skipped_text": skipped, "no_text_detected": empty,
+            "engine": "RapidOCR PP-OCRv4 (local; Chinese/Latin) + PDFium + pypdf"}
 
 
 def add_bates_numbers(sources, output, start, digits, prefix, suffix, placement, margin, size):
     """Number every page across the inputs in the specified order."""
-    import pymupdf as fitz
-
+    if not all(" " <= char <= "~" for char in prefix + suffix):
+        raise ToolError("Bates prefixes and suffixes must use printable ASCII")
     current = start
     files = []
-    with tempfile.TemporaryDirectory(prefix=".pdf-bates-", dir=output.parent) as work:
-        stage = Path(work) / "output"
-        stage.mkdir()
-        for index, source in enumerate(sources, 1):
-            candidate = stage / f"{index:03d}.pdf"
-            with fitz.open(source) as doc:
-                if doc.needs_pass or doc.get_sigflags() > 0:
-                    raise ToolError("Use an unlocked PDF without signature fields")
-                if not doc.page_count or current + doc.page_count - 1 >= 10 ** digits:
+    try:
+        with tempfile.TemporaryDirectory(prefix=".pdf-bates-", dir=output.parent) as work:
+            stage = Path(work) / "output"
+            stage.mkdir()
+            for index, source in enumerate(sources, 1):
+                candidate = stage / f"{index:03d}.pdf"
+                writer = PdfWriter(clone_from=unsigned_pdf_reader(source))
+                count = len(writer.pages)
+                if not count or current + count - 1 >= 10 ** digits:
                     raise ToolError("Choose a digit count that covers the entire page sequence")
                 labels = []
-                for page in doc:
-                    label = f"{prefix}{current:0{digits}d}{suffix}"
-                    width = fitz.get_text_length(label, fontsize=size, fontname="helv")
-                    rect = page.rect
-                    if width + 2 * margin > rect.width or size + 2 * margin > rect.height:
-                        raise ToolError(f"Bates number would fall outside {source.name}, page {page.number + 1}")
-                    x = {"left": margin, "center": (rect.width - width) / 2,
-                         "right": rect.width - margin - width}[placement]
-                    baseline = fitz.Point(x, rect.height - margin) * page.derotation_matrix
-                    if page.insert_text(baseline, label, fontname="helv", fontsize=size, rotate=page.rotation) != 1:
-                        raise ToolError(f"Bates number could not be placed on page {page.number + 1}")
-                    labels.append(label)
-                    current += 1
-                doc.save(candidate, deflate=True)
-            with fitz.open(candidate) as result:
-                if len(result) != len(labels) or any(label not in page.get_text() for page, label in zip(result, labels)):
+                with open_pdfium(source) as document:
+                    for number, page in enumerate(writer.pages):
+                        with closing(document[number]) as rendered:
+                            frame = PageFrame.from_page(rendered)
+                        label = f"{prefix}{current:0{digits}d}{suffix}"
+                        units = float(page.user_unit)
+                        width = text_width(label, size / units)
+                        page_width, page_height = frame.size
+                        pad, font_size = margin / units, size / units
+                        if width + 2 * pad > page_width or 1.16 * font_size + 2 * pad > page_height:
+                            raise ToolError(f"Bates number would fall outside {source.name}, page {number+1}")
+                        x = {"left": pad, "center": (page_width - width) / 2, "right": page_width - pad - width}[placement]
+                        baseline = page_height - pad - 0.225 * font_size
+                        add_text_overlay(writer, page, frame, [TextLine(label, font_size, frame.text_matrix(x, baseline))],
+                                         invisible=False)
+                        labels.append(label)
+                        current += 1
+                writer.write(candidate)
+                result = PdfReader(candidate)
+                if len(result.pages) != count or any(not any(line == label for line in page.extract_text().splitlines())
+                                                    for page, label in zip(result.pages, labels)):
                     raise ToolError("Saved Bates numbers did not survive PDF reopening")
-            files.append({"source": str(source), "file_path": str(output / candidate.name),
-                          "pages": len(labels), "first": labels[0], "last": labels[-1]})
-        stage.rename(output)
+                files.append({"source": str(source), "file_path": str(output / candidate.name),
+                              "pages": count, "first": labels[0], "last": labels[-1]})
+            if output.exists() or output.is_symlink():
+                raise FileExistsError(output)
+            stage.rename(output)
+    except FileExistsError as error:
+        raise ToolError("Output exists: " + str(output)) from error
+    except (OSError, ValueError, PdfReadError, pdfium.PdfiumError) as error:
+        raise ToolError(f"Could not add Bates numbers: {error}") from error
     return {"output_dir": str(output), "first": start, "last": current - 1, "files": files}
 
 
-def _field_geometry(page, scan: bool):
-    import pymupdf as fitz
+def _field_geometry(page, frame: PageFrame, scan: bool):
+    import cv2
 
-    scale = 2
-    rects, lines, labels = [], [], []
-    for drawing in page.get_drawings():
-        if drawing["type"] == "f" and drawing.get("fill") == (1.0, 1.0, 1.0):
-            continue
-        for kind, *parts in drawing["items"]:
-            if kind == "re":
-                rects.append(parts[0] * page.rotation_matrix)
-            elif kind == "l":
-                a, b = sorted((point * page.rotation_matrix for point in parts), key=lambda point: point.x)
-                lines.append((a.x, a.y, b.x, b.y))
-    for block in page.get_text("dict", flags=fitz.TEXTFLAGS_DICT & ~fitz.TEXT_PRESERVE_IMAGES)["blocks"]:
-        for line in block.get("lines", []):
-            text = "".join(span["text"] for span in line["spans"]).strip()
-            if text:
-                labels.append((fitz.Rect(line["bbox"]) * page.rotation_matrix, text))
-    if not labels and scan:
-        import cv2
-        import numpy as np
-
-        pix = page.get_pixmap(matrix=fitz.Matrix(scale, scale), colorspace=fitz.csRGB, annots=False)
-        image = np.frombuffer(pix.samples, dtype=np.uint8).reshape(pix.h, pix.w, pix.n)
-        gray = cv2.cvtColor(image, cv2.COLOR_RGB2GRAY)
-        bw = cv2.threshold(gray, 160, 255, cv2.THRESH_BINARY_INV)[1]
-        horizontal = cv2.morphologyEx(bw, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_RECT, (55, 1)))
-        for contour in cv2.findContours(horizontal, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)[0]:
+    width, height = frame.size
+    if width <= 0 or height <= 0:
+        raise ToolError("Invalid page crop box")
+    scale = min(2, math.sqrt(24_000_000 / (width * height)))
+    with closing(page.render(scale=scale, grayscale=True, draw_annots=False, may_draw_forms=False)) as bitmap:
+        sx, sy = bitmap.width/width, bitmap.height/height
+        image = bitmap.to_numpy()
+        mask = cv2.threshold(image, 160, 255, cv2.THRESH_BINARY_INV)[1]
+        rects = []
+        for contour in cv2.findContours(mask, cv2.RETR_LIST, cv2.CHAIN_APPROX_SIMPLE)[0]:
             x, y, w, h = cv2.boundingRect(contour)
-            if h <= 6:
-                lines.append((x/scale, y/scale, (x+w)/scale, y/scale))
-        for contour in cv2.findContours(bw, cv2.RETR_LIST, cv2.CHAIN_APPROX_SIMPLE)[0]:
-            x, y, w, h = cv2.boundingRect(contour)
-            if not 12 <= h <= 120 or not 12 <= w < pix.w * 0.95:
+            if not 6 <= h/sy <= 60 or not 6 <= w/sx < width*0.95:
                 continue
             polygon = cv2.approxPolyDP(contour, 0.03 * cv2.arcLength(contour, True), True)
-            if len(polygon) == 4 and cv2.contourArea(contour) >= w*h*0.8:
-                rects.append(fitz.Rect(x/scale, y/scale, (x+w)/scale, (y+h)/scale))
-        for points, text, score in png_ocr(pix.tobytes("png")):
-            if score >= 0.5:
-                xs, ys = zip(*points)
-                labels.append((fitz.Rect(min(xs)/scale, min(ys)/scale, max(xs)/scale, max(ys)/scale), text))
+            if len(polygon) == 4 and cv2.contourArea(contour) >= w*h*0.78:
+                rects.append((x/sx, y/sy, (x+w)/sx, (y+h)/sy))
+        kernel = cv2.getStructuringElement(cv2.MORPH_RECT, (max(1, round(30*sx)), 1))
+        horizontal = cv2.morphologyEx(mask, cv2.MORPH_OPEN, kernel)
+        lines = []
+        for contour in cv2.findContours(horizontal, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)[0]:
+            x, y, w, h = cv2.boundingRect(contour)
+            left, right, row = x/sx, (x+w)/sx, (y+h/2)/sy
+            if w/sx >= 36 and h/sy <= 3 and not any(
+                abs(left-x0) <= 2 and abs(right-x1) <= 2 and min(abs(row-y0), abs(row-y1)) <= 2
+                for x0, y0, x1, y1 in rects
+            ):
+                lines.append((left, max(0, row-17), right, row))
+        labels = []
+        with closing(page.get_textpage()) as textpage:
+            for index in range(textpage.count_rects()):
+                bounds = textpage.get_rect(index)
+                text = textpage.get_text_bounded(*bounds).strip()
+                if text:
+                    labels.append((frame.visual_rect(bounds), text))
+        if not labels and scan:
+            for points, text, score in png_ocr(_png(image)):
+                if score >= 0.5:
+                    xs, ys = zip(*points)
+                    labels.append(((min(xs)/sx, min(ys)/sy, max(xs)/sx, max(ys)/sy), text))
     return rects, lines, labels
 
 
 def _nearest_label(rect, labels, checkbox: bool) -> str:
     scored = []
-    middle = (rect.y0 + rect.y1) / 2
-    for bounds, text in labels:
-        dy = abs((bounds.y0 + bounds.y1) / 2 - middle)
-        gap = rect.x0 - bounds.x1
-        if dy <= max(12, rect.height * 0.65) and -3 <= gap <= 100:
-            scored.append((abs(gap) + dy * 2, text))
-        if checkbox:
-            gap = bounds.x0 - rect.x1
-            if dy <= 10 and -2 <= gap <= 80:
-                scored.append((abs(gap) + dy * 2, text))
-        if 0 <= rect.y0 - bounds.y1 <= 12 and abs(rect.x0 - bounds.x0) <= 20:
-            scored.append((24 + rect.y0 - bounds.y1, text))
+    x0, y0, x1, y1 = rect
+    middle = (y0 + y1) / 2
+    for (a, b, c, d), text in labels:
+        dy = abs((b+d)/2 - middle)
+        left_gap = x0 - c
+        if dy <= max(12, (y1-y0)*0.65) and -3 <= left_gap <= 100:
+            scored.append((abs(left_gap) + dy * 2, text))
+        if checkbox and dy <= 10:
+            right_gap = a - x1
+            half_width = (x1 - x0) / 2
+            # RapidOCR can include the leading square in a label's line bounds.
+            spans_square = x0 - half_width <= a < x1 and c >= x1 + half_width
+            if -2 <= right_gap <= 80 or spans_square:
+                scored.append((abs(right_gap) + dy * 2, text))
+        if 0 <= y0-d <= 12 and abs(x0-a) <= 20:
+            scored.append((24 + y0-d, text))
     return min(scored)[1].strip(" :：_\t") if scored else ""
 
 
-def form_candidates(source: Path, pages: list[int], scan: bool) -> list[dict]:
-    import pymupdf as fitz
+def _overlap(rect, other) -> float:
+    a, b, c, d = rect
+    x0, y0, x1, y1 = other
+    smaller = min((c-a)*(d-b), (x1-x0)*(y1-y0))
+    if smaller <= 0:
+        return 0
+    return max(0, min(c, x1)-max(a, x0)) * max(0, min(d, y1)-max(b, y0)) / smaller
 
+
+def form_candidates(source: Path, pages: list[int], scan: bool) -> list[dict]:
     results = []
-    with fitz.open(source) as doc:
-        if doc.needs_pass:
+    try:
+        reader = PdfReader(source)
+        if reader.is_encrypted:
             raise ToolError("Unlock the PDF before inspecting form fields")
-        for number in dict.fromkeys(pages):
-            if not 1 <= number <= len(doc):
-                raise ToolError(f"Page must be between 1 and {len(doc)}: {number}")
-            page = doc[number - 1]
-            if scan and page.rect.get_area() > 6_000_000:
-                raise ToolError(f"Page {number} is too large for scanned form detection")
-            rects, lines, labels = _field_geometry(page, scan)
-            occupied = [widget.rect * page.rotation_matrix for widget in page.widgets()]
-            provisional = []
-            for rect in rects:
-                if 6 <= min(rect.width, rect.height) <= 21 and 0.75 <= rect.width / rect.height <= 1.25:
-                    provisional.append((rect, "checkbox", "square"))
-                elif 36 <= rect.width and 8 <= rect.height <= 60:
-                    provisional.append((rect, "text", "box"))
-            for x0, y0, x1, y1 in lines:
-                if x1 - x0 >= 36 and abs(y0-y1) <= 1:
-                    provisional.append((fitz.Rect(x0, max(0, y0-17), x1, y0), "text", "line"))
-            for rect, kind, evidence in sorted(provisional, key=lambda item: (round(item[0].y0/4), item[0].x0, item[2] == "line")):
-                area = rect.get_area()
-                if area <= 0 or not page.rect.contains(rect):
-                    continue
-                if any((rect & other).get_area() / min(area, other.get_area()) > 0.65
-                       for other in occupied if other.get_area() > 0):
-                    continue
-                label = _nearest_label(rect, labels, kind == "checkbox")
-                if not label:
-                    continue
-                occupied.append(rect)
-                results.append({"name": f"page{number}_field{len(results)+1}", "page": number, "type": kind,
-                                "label": label, "rect": [round(value, 2) for value in rect],
-                                "evidence": evidence})
+        with open_pdfium(source) as document:
+            for number in dict.fromkeys(pages):
+                if not 1 <= number <= len(document):
+                    raise ToolError(f"Page must be between 1 and {len(document)}: {number}")
+                with closing(document[number-1]) as page:
+                    frame = PageFrame.from_page(page)
+                    width, height = frame.size
+                    if scan and width*height > 6_000_000:
+                        raise ToolError(f"Page {number} is too large for scanned form detection")
+                    rects, lines, labels = _field_geometry(page, frame, scan)
+                occupied = []
+                for reference in reader.pages[number-1].get("/Annots", []):
+                    widget = reference.get_object()
+                    if widget.get("/Subtype") == "/Widget" and "/Rect" in widget:
+                        occupied.append(frame.visual_rect(tuple(map(float, widget["/Rect"]))))
+                provisional = []
+                for rect in rects:
+                    w, h = rect[2]-rect[0], rect[3]-rect[1]
+                    if 6 <= min(w, h) <= 21 and 0.75 <= w/h <= 1.25:
+                        provisional.append((rect, "checkbox", "square"))
+                    elif w >= 36 and 8 <= h <= 60:
+                        provisional.append((rect, "text", "box"))
+                provisional.extend((rect, "text", "line") for rect in lines)
+                provisional.sort(key=lambda item: (round(item[0][1]/4), item[0][0], item[2] == "line"))
+                for rect, kind, evidence in provisional:
+                    x0, y0, x1, y1 = rect
+                    if not (0 <= x0 < x1 <= width and 0 <= y0 < y1 <= height):
+                        continue
+                    if any(_overlap(rect, other) > 0.65 for other in occupied):
+                        continue
+                    label = _nearest_label(rect, labels, kind == "checkbox")
+                    if label:
+                        occupied.append(rect)
+                        results.append({"name": f"page{number}_field{len(results)+1}", "page": number, "type": kind,
+                                        "label": label, "rect": [round(value, 2) for value in rect], "evidence": evidence})
+    except (OSError, ValueError, PdfReadError, pdfium.PdfiumError) as error:
+        raise ToolError(f"Could not inspect form field candidates: {error}") from error
     return results
